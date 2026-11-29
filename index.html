@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="web">
+  <meta name="description" content="Agentic Design Patterns 交互式学习平台：21 章核心模式 + 7 篇附录的原创中文精讲、模式流程图、随堂测验与学习进度。">
+  <title>Agentic Design Patterns · 交互式学习平台</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v6a4 4 0 0 0 4 4h6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.8 7.1 10.8 16M17.2 7.1 13.2 16M7 6h10"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9z"/><path d="M15 9V4H4v11h5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/home" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">A<span>·</span>P</span>
+        <span class="brand-text"><strong>Agentic Patterns</strong><small>交互式学习平台</small></span>
+      </a>
+
+      <nav class="side-nav" aria-label="主导航">
+        <a href="#/home" data-nav="home"><svg aria-hidden="true"><use href="#i-home"/></svg>总览</a>
+        <a href="#/path" data-nav="path"><svg aria-hidden="true"><use href="#i-route"/></svg>学习路线</a>
+        <a href="#/map" data-nav="map"><svg aria-hidden="true"><use href="#i-map"/></svg>模式图谱</a>
+        <a href="#/quiz" data-nav="quiz"><svg aria-hidden="true"><use href="#i-quiz"/></svg>随堂测验</a>
+        <a href="#/lab" data-nav="lab"><svg aria-hidden="true"><use href="#i-spark"/></svg>交互实验室</a>
+        <a href="#/progress" data-nav="progress"><svg aria-hidden="true"><use href="#i-chart"/></svg>学习进度</a>
+      </nav>
+
+      <div class="side-progress">
+        <div class="side-progress-head"><span>学习进度</span><strong id="side-percent">0%</strong></div>
+        <progress id="side-bar" max="28" value="0" aria-label="已完成章节数"></progress>
+        <p id="side-summary">还没有开始，选一章出发吧</p>
+        <a id="side-continue" class="side-continue" href="#/chapter/1">从第 1 章开始 <svg aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+
+      <div class="side-foot">
+        <p>内容基于 Antonio Gulli 同名著作的章节结构编写，为原创学习摘要。</p>
+        <a href="https://github.com/evoiz/Agentic-Design-Patterns" target="_blank" rel="noopener noreferrer">原始仓库 <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+    </aside>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="sidebar">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <search class="top-search">
+          <form id="search-form" role="search" autocomplete="off">
+            <svg class="search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="site-search" type="search" name="q" aria-label="搜索章节或模式" placeholder="搜索章节、模式或概念…" autocorrect="off" autocapitalize="none" spellcheck="false">
+            <button type="submit" class="search-submit">搜索</button>
+          </form>
+        </search>
+        <div class="top-actions">
+          <span class="top-count" id="top-count">0 / 28 已完成</span>
+          <a class="avatar" href="#/progress" aria-label="查看学习进度">学</a>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1"></main>
+
+      <footer class="site-foot">
+        <span>Agentic Design Patterns · 交互式学习平台</span>
+        <span>原创学习内容，仅供教育用途 · 书籍版权归 Antonio Gulli 所有</span>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">确认重置进度？</h2>
+    <p>这会清除本机保存的所有完成情况、测验成绩和笔记，且无法撤销。</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost" data-dialog-close>取消</button>
+      <button type="button" class="btn btn-danger" id="confirm-reset">确认重置</button>
+    </div>
+  </dialog>
+
+  <div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="content/deep-1.js"></script>
+  <script src="content/deep-2.js"></script>
+  <script src="content/deep-3.js"></script>
+  <script src="content/deep-4.js"></script>
+  <script src="sandbox.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
