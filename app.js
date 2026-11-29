@@ -90,6 +90,89 @@
     return pending || DATA[0];
   }
 
+  /* ---------- 阅读宽度 ---------- */
+  const WIDTH_KEY = 'agentic-patterns-reading-width';
+  const DEFAULT_WIDTH = 1080;
+  let readingWidth = DEFAULT_WIDTH;
+  try {
+    const stored = Number(localStorage.getItem(WIDTH_KEY));
+    if (stored >= 720 && stored <= 1440) readingWidth = stored;
+  } catch (e) { /* 无痕模式忽略 */ }
+
+  function applyReadingWidth(px, persist) {
+    const value = Math.min(1440, Math.max(720, Math.round(px / 4) * 4));
+    readingWidth = value;
+    document.documentElement.style.setProperty('--maxw', value + 'px');
+    document.documentElement.dataset.reading = value < 900 ? 'narrow' : 'wide';
+    const handle = $('#reading-resizer');
+    if (handle) handle.setAttribute('aria-valuenow', String(value));
+    const slider = $('#width-slider');
+    if (slider) { slider.value = value; slider.setAttribute('aria-valuetext', value + ' 像素'); }
+    const label = $('#width-value');
+    if (label) label.textContent = value + 'px';
+    if (persist) {
+      try { localStorage.setItem(WIDTH_KEY, String(value)); } catch (e) { /* 忽略 */ }
+    }
+  }
+  applyReadingWidth(readingWidth, false);
+
+  function mountResizer() {
+    const main = $('#main');
+    const el = document.createElement('div');
+    el.id = 'reading-resizer';
+    el.className = 'reading-resizer';
+    el.setAttribute('role', 'separator');
+    el.setAttribute('aria-orientation', 'vertical');
+    el.setAttribute('aria-label', '拖动调整内容区宽度，左右方向键也可调整');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-valuemin', '720');
+    el.setAttribute('aria-valuemax', '1440');
+    el.setAttribute('aria-valuenow', String(readingWidth));
+    el.innerHTML = '<span class="resizer-tip" aria-hidden="true"></span>';
+    main.appendChild(el);
+    const tip = $('.resizer-tip', el);
+    let startX = 0;
+    let startW = 0;
+    let dragging = false;
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      dragging = true;
+      startX = e.clientX;
+      startW = readingWidth;
+      el.setPointerCapture(e.pointerId);
+      document.body.classList.add('resizing');
+      el.classList.add('active');
+      tip.textContent = readingWidth + 'px';
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      applyReadingWidth(startW + (e.clientX - startX), false);
+      tip.textContent = readingWidth + 'px';
+    });
+    const finish = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('resizing');
+      el.classList.remove('active');
+      applyReadingWidth(readingWidth, true);
+      announce('阅读宽度 ' + readingWidth + ' 像素');
+    };
+    el.addEventListener('pointerup', finish);
+    el.addEventListener('pointercancel', finish);
+    el.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = readingWidth + 40;
+      else if (e.key === 'ArrowLeft') next = readingWidth - 40;
+      else if (e.key === 'Home') next = DEFAULT_WIDTH;
+      if (next !== null) {
+        e.preventDefault();
+        applyReadingWidth(next, true);
+        tip.textContent = readingWidth + 'px';
+        announce('阅读宽度 ' + readingWidth + ' 像素');
+      }
+    });
+  }
+
   /* ---------- 路由 ---------- */
   function parseHash() {
     const raw = location.hash.replace(/^#\/?/, '');
@@ -476,6 +559,11 @@
       </div>
       <section class="block"><div class="section-head"><h2>各阶段进度</h2><span>按学习路线统计</span></div><div class="card" style="padding:8px 20px">${rows}</div></section>
       <section class="block"><div class="section-head"><h2>学习徽章</h2><span>随进度自动解锁</span></div><div class="badge-grid">${achievements}</div></section>
+      <section class="block"><div class="section-head"><h2>阅读宽度</h2><span>也可拖动正文右边缘调整</span></div><div class="card resizer-setting">
+        <label for="width-slider">内容区宽度 <strong id="width-value">${readingWidth}px</strong></label>
+        <input type="range" id="width-slider" min="720" max="1440" step="40" value="${readingWidth}" aria-valuetext="${readingWidth} 像素">
+        <button type="button" class="btn btn-sm btn-ghost" id="width-reset">恢复默认</button>
+      </div></section>
       <section class="block"><div class="section-head"><h2>数据管理</h2><span>本机存储</span></div><div class="card"><p class="muted" style="font-size:14px;margin:0 0 16px">重置将清除所有完成记录、测验成绩、笔记与收藏，且不可恢复。</p><button type="button" class="btn btn-danger" id="reset-btn">重置全部进度</button></div></section>`;
   }
 
@@ -494,13 +582,22 @@
   }
 
   /* ---------- 原书精读 ---------- */
-  function deepAcc(label, body) {
-    return `<section class="deep-item"><h3 class="deep-heading">${esc(label)}</h3><div class="deep-body">${body}</div></section>`;
+  function splitHeading(text) {
+    const match = /^(.*?)[（(](.*?)[）)]$/.exec(String(text || ''));
+    return match ? { zh: match[1].trim(), en: match[2].trim() } : { zh: String(text || ''), en: '' };
+  }
+
+  function deepAcc(index, label, body, anchor) {
+    return `<section class="deep-item" id="deep-${esc(anchor)}">
+      <header class="deep-item-head"><span class="deep-item-no">${String(index).padStart(2, '0')}</span><h3>${esc(label)}</h3></header>
+      <div class="deep-body">${body}</div>
+    </section>`;
   }
 
   function deepQuizHtml(item, data) {
     return (data.deepQuiz || []).map((q, i) => `<div class="deep-q" data-deep-q="${i}">
-      <p>${i + 1}. ${esc(q.q)}</p>
+      <span class="deep-q-no">Q${i + 1}</span>
+      <p>${esc(q.q)}</p>
       <fieldset class="quiz-options"><legend>选择一个答案后提交</legend>
         ${q.options.map((opt, oi) => `<label class="quiz-option"><input type="radio" name="dq-${esc(item.num)}-${i}" value="${oi}"><span>${esc(opt)}</span></label>`).join('')}
       </fieldset>
@@ -512,25 +609,59 @@
   function deepBlock(item) {
     const data = window.DEEP && window.DEEP[keyOf(item)];
     if (!data) return '';
-    const sections = (data.sections || []).map(s => `<div class="deep-section"><h3>${esc(s.heading)}</h3><p>${esc(s.body)}</p></div>`).join('');
-    const ideas = (data.deepIdea || []).map(p => `<p>${esc(p)}</p>`).join('');
-    const cases = (data.useCases || []).map(c => `<div class="deep-case"><strong>${esc(c.title)}</strong><p>${esc(c.detail)}</p></div>`).join('');
-    const trades = (data.tradeoffs || []).map(t => `<div class="deep-trade"><strong>${esc(t.aspect)}</strong><p>${esc(t.detail)}</p></div>`).join('');
-    const codes = (data.codeExamples || []).map(c => `<div class="deep-code"><div class="deep-code-head"><span class="badge badge-accent">${esc(c.framework)}</span><strong style="font-size:14px">${esc(c.title)}</strong></div><div class="code-card"><pre><code>${esc(c.code)}</code></pre></div><p class="deep-code-note">${esc(c.note)}</p></div>`).join('');
-    const pitfalls = '<ul class="pitfalls">' + (data.pitfalls || []).map(p => `<li>${esc(p)}</li>`).join('') + '</ul>';
-    const project = data.project ? `<h3>${esc(data.project.title)}</h3><p>${esc(data.project.brief)}</p><h3>实施步骤</h3><ol class="project-steps">${(data.project.steps || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol><h3>验收条件</h3><ul class="project-accept">${(data.project.acceptance || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : '';
+
+    const sections = (data.sections || []).map((s, i) => {
+      const h = splitHeading(s.heading);
+      return `<article class="deep-chapter">
+        <div class="deep-chapter-rail"><span class="deep-chapter-no">${String(i + 1).padStart(2, '0')}</span>${h.en ? `<span class="deep-chapter-en">${esc(h.en)}</span>` : ''}</div>
+        <div class="deep-chapter-main"><h4>${esc(h.zh)}</h4><p>${esc(s.body)}</p></div>
+      </article>`;
+    }).join('');
+
+    const ideas = (data.deepIdea || []).map((p, i) => `<article class="deep-argument"><span class="deep-argument-no">论点 ${String(i + 1).padStart(2, '0')}</span><p>${esc(p)}</p></article>`).join('');
+
+    const cases = '<div class="deep-case-grid">' + (data.useCases || []).map(c => `<article class="deep-case"><h4>${esc(c.title)}</h4><p>${esc(c.detail)}</p></article>`).join('') + '</div>';
+
+    const trades = '<div class="deep-trade-list">' + (data.tradeoffs || []).map(t => `<div class="deep-trade"><span class="deep-trade-label">${esc(t.aspect)}</span><p>${esc(t.detail)}</p></div>`).join('') + '</div>';
+
+    const codes = (data.codeExamples || []).map((c, i) => `<article class="deep-code">
+      <div class="deep-code-head"><span class="deep-code-no">示例 ${String(i + 1).padStart(2, '0')}</span><span class="badge badge-accent">${esc(c.framework)}</span><strong>${esc(c.title)}</strong></div>
+      <div class="code-card"><pre><code>${esc(c.code)}</code></pre></div>
+      <p class="deep-code-note">${esc(c.note)}</p>
+    </article>`).join('');
+
+    const pitfalls = '<ol class="deep-pitfalls">' + (data.pitfalls || []).map(p => `<li>${esc(p)}</li>`).join('') + '</ol>';
+
+    const project = data.project ? `<div class="deep-project">
+      <p class="deep-project-brief">${esc(data.project.brief)}</p>
+      <div class="deep-project-grid">
+        <div><h4>实施步骤</h4><ol class="project-steps">${(data.project.steps || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+        <div><h4>验收条件</h4><ul class="project-accept">${(data.project.acceptance || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>
+      </div>
+    </div>` : '';
+
+    const jumps = [
+      ['deep-sections', '逐节精讲'], ['deep-ideas', '核心论证'], ['deep-cases', '实战用例'],
+      ['deep-trades', '设计权衡'], ['deep-codes', '框架代码'], ['deep-pitfalls-list', '常见误区'],
+      ['deep-quiz', '深度测验'], ['deep-project', '实战项目']
+    ].map(([id, label]) => `<button type="button" class="deep-jump-btn" data-target="${id}">${label}</button>`).join('');
+
     return `<section class="block" id="sec-deep">
-      <h2>原书精读</h2>
-      <p class="muted" style="font-size:14px;margin:0 0 16px">依据原书 PDF 正文逐节整理的原创中文摘要；代码取自原书示例，深度题与实战项目为配套练习。</p>
+      <div class="deep-intro">
+        <p class="eyebrow">From the Book · 原书精读</p>
+        <h2>原书精读</h2>
+        <p class="lede">依据原书 PDF 正文逐节整理的原创中文摘要；代码取自原书示例，深度题与实战项目为配套练习。</p>
+        <div class="deep-jump" role="group" aria-label="精读区导航">${jumps}</div>
+      </div>
       <div class="deep-acc">
-        ${deepAcc('逐节精讲（按原书小节顺序）', sections || '<p>本节内容暂无。</p>', true)}
-        ${deepAcc('核心论证与具体例子', ideas)}
-        ${deepAcc('实战用例', cases)}
-        ${deepAcc('设计权衡与边界', trades)}
-        ${deepAcc('框架代码示例', codes)}
-        ${deepAcc('原书警示与常见误区', pitfalls)}
-        ${deepAcc('深度测验（3 题）', deepQuizHtml(item, data))}
-        ${deepAcc('实战项目', project)}
+        ${deepAcc(1, '逐节精讲 · 按原书小节顺序', sections || '<p>本节内容暂无。</p>', 'deep-sections')}
+        ${deepAcc(2, '核心论证与具体例子', ideas, 'deep-ideas')}
+        ${deepAcc(3, '实战用例', cases, 'deep-cases')}
+        ${deepAcc(4, '设计权衡与边界', trades, 'deep-trades')}
+        ${deepAcc(5, '框架代码示例', codes, 'deep-codes')}
+        ${deepAcc(6, '原书警示与常见误区', pitfalls, 'deep-pitfalls-list')}
+        ${deepAcc(7, '深度测验（3 题）', deepQuizHtml(item, data), 'deep-quiz')}
+        ${deepAcc(8, '实战项目', project, 'deep-project')}
       </div>
     </section>`;
   }
@@ -863,6 +994,13 @@
 
     const resetBtn = $('#reset-btn', main);
     if (resetBtn) resetBtn.addEventListener('click', () => $('#confirm-dialog').showModal());
+    const widthSlider = $('#width-slider', main);
+    if (widthSlider) widthSlider.addEventListener('input', () => applyReadingWidth(Number(widthSlider.value), true));
+    const widthReset = $('#width-reset', main);
+    if (widthReset) widthReset.addEventListener('click', () => {
+      applyReadingWidth(DEFAULT_WIDTH, true);
+      announce('已恢复默认阅读宽度');
+    });
 
     if (route.page === 'chapter' || route.page === 'lab') {
       const item = getChapter(route.param);
@@ -907,6 +1045,7 @@
     $('#main').innerHTML = html;
     document.title = title + ' | Agentic Design Patterns 学习平台';
     bindPage(route);
+    mountResizer();
     updateChrome();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
