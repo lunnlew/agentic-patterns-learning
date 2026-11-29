@@ -12,7 +12,7 @@ Object.assign(window.DEEP, {
       },
       {
         heading: "顺序分解与结构化输出（Enhanced Reliability Through Sequential Decomposition & The Role of Structured Output）",
-        body: "原书用同一份市场报告演示三步流水线：第一步 prompt 为「Summarize the key findings of the following market research report: [text]」，第二步「Using the summary, identify the top three emerging trends and extract the specific data points that support each trend: [output from step 1]」，第三步「Draft a concise email to the marketing team that outlines the following trends and their supporting data: [output from step 2]」。每步更简单、歧义更少，认知负荷随之下降。原书还建议给每步分配角色，如 Market Analyst、Trade Analyst、Expert Documentation Writer，以降低偏差。可靠性高度依赖步骤间数据的完整性：若上一步输出含糊，下一步会因错误输入失败。因此要把趋势结果写成 JSON，例如 AI-Powered Personalization 对应「73% 的消费者更愿意与使用个人信息提升购物体验的品牌做生意」，Sustainable and Ethical Brands 对应「有 ESG 声明的产品五年增长 28%，无此声明的为 20%」。机器可读的格式让数据能被精确解析并无歧义地插入下一条 prompt。"
+        body: "原书用同一份市场报告演示三步流水线：第一步 prompt 为「Summarize the key findings of the following market research report: [text]」（意为：总结以下市场研究报告的关键发现：[text]），第二步「Using the summary, identify the top three emerging trends and extract the specific data points that support each trend: [output from step 1]」（意为：根据上述摘要，识别最重要的三个新兴趋势，并提取支撑每个趋势的具体数据点：[第 1 步的输出]），第三步「Draft a concise email to the marketing team that outlines the following trends and their supporting data: [output from step 2]」（意为：起草一封发给市场团队的简明邮件，概述以下趋势及其支撑数据：[第 2 步的输出]）。每步更简单、歧义更少，认知负荷随之下降。原书还建议给每步分配角色，如 Market Analyst、Trade Analyst、Expert Documentation Writer，以降低偏差。可靠性高度依赖步骤间数据的完整性：若上一步输出含糊，下一步会因错误输入失败。因此要把趋势结果写成 JSON，例如 AI-Powered Personalization 对应「73% 的消费者更愿意与使用个人信息提升购物体验的品牌做生意」，Sustainable and Ethical Brands 对应「有 ESG 声明的产品五年增长 28%，无此声明的为 20%」。机器可读的格式让数据能被精确解析并无歧义地插入下一条 prompt。"
       },
       {
         heading: "实际应用与用例（Practical Applications & Use Cases）",
@@ -24,7 +24,7 @@ Object.assign(window.DEEP, {
       },
       {
         heading: "上下文工程与提示工程（Context Engineering and Prompt Engineering）",
-        body: "原书把上下文工程定义为在模型生成 token 之前，系统性地设计、构建并交付完整信息环境，主张输出质量更多取决于上下文的丰富度而非模型架构本身。它比只优化单条提问措辞的提示工程更宽：包括定义操作参数的 system prompt（原书例句「You are a technical writer; your tone must be formal and precise.」）、检索到的文档、工具输出（如查询日历得到用户空闲时段），以及用户身份、交互历史、环境状态等隐式数据。一个上下文工程化的 agent 不会只回答问题，而会先整合日历空闲、与邮件收件人的关系、既往会议纪要，再产出个性化回答。「工程」意味着在运行时搭建稳健的抓取与转换管道，并建立反馈回路；原书举例 Google 的 Vertex AI prompt optimizer 可用样本输入与评估指标批量调优 system instruction，从而跨模型适配而无需大量手工改写。"
+        body: "原书把上下文工程定义为在模型生成 token 之前，系统性地设计、构建并交付完整信息环境，主张输出质量更多取决于上下文的丰富度而非模型架构本身。它比只优化单条提问措辞的提示工程更宽：包括定义操作参数的 system prompt（原书例句「You are a technical writer; your tone must be formal and precise.」（意为：你是一名技术写作者；语气必须正式而精确。））、检索到的文档、工具输出（如查询日历得到用户空闲时段），以及用户身份、交互历史、环境状态等隐式数据。一个上下文工程化的 agent 不会只回答问题，而会先整合日历空闲、与邮件收件人的关系、既往会议纪要，再产出个性化回答。「工程」意味着在运行时搭建稳健的抓取与转换管道，并建立反馈回路；原书举例 Google 的 Vertex AI prompt optimizer 可用样本输入与评估指标批量调优 system instruction，从而跨模型适配而无需大量手工改写。"
       },
       {
         heading: "一览：是什么、为什么、经验法则（At a Glance: What, Why, Rule of Thumb）",
@@ -40,8 +40,8 @@ Object.assign(window.DEEP, {
       }
     ],
     deepIdea: [
-      "原书论证的起点是「一条 prompt 干不完」：面对分析市场研究报告、总结发现、识别带数据点的趋势并起草邮件这类多面任务，单条 prompt 会同时触发指令忽视、上下文漂移、错误传播、上下文不足与幻觉。它给出的三步措辞极其具体——先「Summarize the key findings of the following market research report: [text]」，再「Using the summary, identify the top three emerging trends and extract the specific data points that support each trend」，最后「Draft a concise email to the marketing team」。每一步还可指定角色：Market Analyst、Trade Analyst、Expert Documentation Writer。分解后每步目标单一、歧义减少，认知负荷下降，整体可靠性随之提高。",
-      "机制上，原书把链条当作计算流水线：每个函数做特定操作再把结果交给下一个。为保证交接不失真，它要求中间结果采用结构化格式，并给出一个 JSON：trend_name 为 AI-Powered Personalization 时，supporting_data 是「73% 的消费者更愿意与使用个人信息让购物体验更相关的品牌做生意」；trend_name 为 Sustainable and Ethical Brands 时，supporting_data 是「有 ESG 声明的产品过去五年销售增长 28%，没有的为 20%」。动手示例用 LCEL 搭两步链，输入「The new laptop model features a 3.5 GHz octa-core processor, 16GB of RAM, and a 1TB NVMe SSD」，先抽取规格再转成含 cpu、memory、storage 的 JSON，依赖 pip install langchain langchain-community langchain-openai langgraph。",
+      "原书论证的起点是「一条 prompt 干不完」：面对分析市场研究报告、总结发现、识别带数据点的趋势并起草邮件这类多面任务，单条 prompt 会同时触发指令忽视、上下文漂移、错误传播、上下文不足与幻觉。它给出的三步措辞极其具体——先「Summarize the key findings of the following market research report: [text]」（意为：总结以下市场研究报告的关键发现：[text]），再「Using the summary, identify the top three emerging trends and extract the specific data points that support each trend」（意为：根据上述摘要，识别最重要的三个新兴趋势，并提取支撑每个趋势的具体数据点），最后「Draft a concise email to the marketing team」（意为：起草一封发给市场团队的简明邮件）。每一步还可指定角色：Market Analyst、Trade Analyst、Expert Documentation Writer。分解后每步目标单一、歧义减少，认知负荷下降，整体可靠性随之提高。",
+      "机制上，原书把链条当作计算流水线：每个函数做特定操作再把结果交给下一个。为保证交接不失真，它要求中间结果采用结构化格式，并给出一个 JSON：trend_name 为 AI-Powered Personalization 时，supporting_data 是「73% 的消费者更愿意与使用个人信息让购物体验更相关的品牌做生意」；trend_name 为 Sustainable and Ethical Brands 时，supporting_data 是「有 ESG 声明的产品过去五年销售增长 28%，没有的为 20%」。动手示例用 LCEL 搭两步链，输入「The new laptop model features a 3.5 GHz octa-core processor, 16GB of RAM, and a 1TB NVMe SSD」（意为：这款新笔记本配备 3.5 GHz 八核处理器、16GB 内存和 1TB NVMe 固态硬盘），先抽取规格再转成含 cpu、memory、storage 的 JSON，依赖 pip install langchain langchain-community langchain-openai langgraph。",
       "边界条件同样明确：链条可靠性取决于最弱的一环，任何含糊的中间输出都会让下一步因错误输入而失败；步骤越多，潜在故障点越多。原书还指出，纯提示工程不够，必须配套上下文工程——system prompt、检索文档、工具输出、隐式状态共同构成信息环境，并用 Vertex AI prompt optimizer 这样的调优系统建立反馈回路。OCR 场景最能说明组合拳：先由 LLM 抽取表单文字，再把「one thousand and fifty」规范化为 1050，精确算术则交给外部计算器工具，因为 LLM 不擅长精确计算。结论是单条查询难以稳定得到这种结果，必须由分解、结构化与外部工具共同兜底。"
     ],
     useCases: [
@@ -163,7 +163,7 @@ print(final_result)`,
       },
       {
         heading: "路由决策的四种机制（LLM-based, Embedding-based, Rule-based, ML Model-Based Routing）",
-        body: "原书列出四类实现。LLM-based routing 直接提示模型分析输入并输出标识符，例如「Analyze the following user query and output only the category: 'Order Status', 'Product Info', 'Technical Support', or 'Other'」，系统读取输出后决定流向。Embedding-based routing 把查询转成向量（参见第 14 章 RAG），与各条路线的 embedding 比相似度，适合按语义而非关键词路由。Rule-based routing 用 if-else、switch 等预设规则，基于关键词、模式或结构化数据，速度更快、更确定，但面对细微或新颖输入不够灵活。ML model-based routing 则用少量标注样本监督微调一个判别式分类器，决策逻辑编码在学到的权重里；LLM 只可能用于生成合成训练数据，不参与实时路由决策。"
+        body: "原书列出四类实现。LLM-based routing 直接提示模型分析输入并输出标识符，例如「Analyze the following user query and output only the category: 'Order Status', 'Product Info', 'Technical Support', or 'Other'」（意为：分析以下用户查询，只输出类别：'Order Status'（订单状态）、'Product Info'（产品信息）、'Technical Support'（技术支持）或 'Other'（其他）），系统读取输出后决定流向。Embedding-based routing 把查询转成向量（参见第 14 章 RAG），与各条路线的 embedding 比相似度，适合按语义而非关键词路由。Rule-based routing 用 if-else、switch 等预设规则，基于关键词、模式或结构化数据，速度更快、更确定，但面对细微或新颖输入不够灵活。ML model-based routing 则用少量标注样本监督微调一个判别式分类器，决策逻辑编码在学到的权重里；LLM 只可能用于生成合成训练数据，不参与实时路由决策。"
       },
       {
         heading: "框架支持与插入位置（Frameworks and Junctures）",
@@ -175,7 +175,7 @@ print(final_result)`,
       },
       {
         heading: "动手代码示例：LangChain（Hands-On Code Example (LangChain)）",
-        body: "原书演示一个「coordinator」把请求按意图分派给模拟子 agent：先 pip install langchain langgraph google-cloud-aiplatform langchain-google-genai google-adk deprecated pydantic。用 ChatGoogleGenerativeAI(model=\"gemini-2.5-flash\", temperature=0) 初始化模型，coordinator_router_prompt 用 system 消息规定：订机票或酒店输出 'booker'，其他信息问题输出 'info'，不清则输出 'unclear'，且 ONLY output one word。三个 handler 函数分别返回模拟结果。RunnableBranch 依据 x['decision'].strip() 选择分支，默认落到 unclear；coordinator_agent 把 decision 与原始 request 一起传入分支并抽取 output。main 用「Book me a flight to London.」「What is the capital of Italy?」「Tell me about quantum physics.」三条请求演示分流。"
+        body: "原书演示一个「coordinator」把请求按意图分派给模拟子 agent：先 pip install langchain langgraph google-cloud-aiplatform langchain-google-genai google-adk deprecated pydantic。用 ChatGoogleGenerativeAI(model=\"gemini-2.5-flash\", temperature=0) 初始化模型，coordinator_router_prompt 用 system 消息规定：订机票或酒店输出 'booker'，其他信息问题输出 'info'，不清则输出 'unclear'，且 ONLY output one word。三个 handler 函数分别返回模拟结果。RunnableBranch 依据 x['decision'].strip() 选择分支，默认落到 unclear；coordinator_agent 把 decision 与原始 request 一起传入分支并抽取 output。main 用「Book me a flight to London.」（意为：帮我订一张去伦敦的机票。）「What is the capital of Italy?」（意为：意大利的首都是哪里？）「Tell me about quantum physics.」（意为：给我讲讲量子物理。）三条请求演示分流。"
       },
       {
         heading: "动手代码示例：Google ADK（Hands-On Code Example (Google ADK)）",
@@ -195,7 +195,7 @@ print(final_result)`,
       }
     ],
     deepIdea: [
-      "原书用客服 agent 说明为什么要路由：面对 check order status、product information、technical support 与意图不明四类请求，逐类交给订单数据库工具链、商品目录搜索、排障指南或人工升级、澄清子 agent，而不是默认走同一条预设回答路径。它进一步给出 LLM 路由的具体 prompt 措辞——「Analyze the following user query and output only the category: 'Order Status', 'Product Info', 'Technical Support', or 'Other'」——系统只读这个类别标签来决定流向。这种「先分类、再执行」的仲裁，是把静态执行者变成情境感知系统的关键。",
+      "原书用客服 agent 说明为什么要路由：面对 check order status、product information、technical support 与意图不明四类请求，逐类交给订单数据库工具链、商品目录搜索、排障指南或人工升级、澄清子 agent，而不是默认走同一条预设回答路径。它进一步给出 LLM 路由的具体 prompt 措辞——「Analyze the following user query and output only the category: 'Order Status', 'Product Info', 'Technical Support', or 'Other'」（意为：分析以下用户查询，只输出类别：'Order Status'（订单状态）、'Product Info'（产品信息）、'Technical Support'（技术支持）或 'Other'（其他））——系统只读这个类别标签来决定流向。这种「先分类、再执行」的仲裁，是把静态执行者变成情境感知系统的关键。",
       "机制上，原书强调选择机制的多样性：embedding-based 路由把查询转成向量与各路线 embedding 比对，适合语义而非关键词匹配；rule-based 用 if-else/switch，更快更确定但难处理新颖输入；ML model-based 用少量标注语料监督微调判别式分类器，决策写在权重里，LLM 顶多离线生成合成数据，不参与实时决策。路由还能插在起点、链中途或子程序选工具处。LangGraph 因状态图而擅长依赖累积状态的决策，ADK 则用 Tools 与 sub_agents 承载委派。",
       "边界与权衡在结论中很明确：LangGraph 的显式状态与转换适合复杂多步路由，ADK 的工具式路由在离散动作集合明确时更简洁；规则路由虽快，但面对细微输入不够灵活，embedding 路由依赖路线向量的质量。原书的实现还暴露一个细节：LangChain 示例用 x['decision'].strip() 容忍模型输出首尾空白，ADK 示例虽定义 unclear_handler 兜底却没有在委派失败路径真正调用它。这些都说明路由不只是「选一条路」，还要处理分类输出清洗与兜底分支。"
     ],
@@ -366,11 +366,11 @@ coordinator = Agent(
       },
       {
         heading: "动手代码示例：LangChain（Hands-On Code Example (LangChain)）",
-        body: "原书用 RunnableParallel 把三条独立链打包：summarize_chain 用「Summarize the following topic concisely」，questions_chain 用「Generate three interesting questions about the following topic」，terms_chain 用「Identify 5-10 key terms ... separated by commas」，模型为 gpt-4o-mini、temperature=0.7。map_chain 把三者与 RunnablePassthrough 的原 topic 一起放入字典；synthesis_prompt 接收 summary、questions、key_terms、topic 生成综合回答；full_parallel_chain = map_chain | synthesis_prompt | llm | StrOutputParser()，用 await ...ainvoke(topic) 异步执行。测试话题是「The history of space exploration」。原书强调这展示了多个 LLM 调用同时发生、最后一次调用汇总的核心思想。"
+        body: "原书用 RunnableParallel 把三条独立链打包：summarize_chain 用「Summarize the following topic concisely」（意为：简明扼要地总结以下主题），questions_chain 用「Generate three interesting questions about the following topic」（意为：针对以下主题生成三个有趣的问题），terms_chain 用「Identify 5-10 key terms ... separated by commas」（意为：从以下主题中识别 5–10 个关键词，用逗号分隔），模型为 gpt-4o-mini、temperature=0.7。map_chain 把三者与 RunnablePassthrough 的原 topic 一起放入字典；synthesis_prompt 接收 summary、questions、key_terms、topic 生成综合回答；full_parallel_chain = map_chain | synthesis_prompt | llm | StrOutputParser()，用 await ...ainvoke(topic) 异步执行。测试话题是「The history of space exploration」。原书强调这展示了多个 LLM 调用同时发生、最后一次调用汇总的核心思想。"
       },
       {
         heading: "动手代码示例：Google ADK（Hands-On Code Example (Google ADK)）",
-        body: "原书第二个示例用 ADK 原语搭研究流水线：三个 LlmAgent 分别研究 renewable energy sources、electric vehicle technology、carbon capture methods，均用 gemini-2.0-flash 与 google_search，指令要求「1-2 sentences」「Output *only* the summary」，并把结果写入 output_key（renewable_energy_result 等）。ParallelAgent 名为 ParallelWebResearchAgent，并发运行三个研究者，全部写入 state 后结束。SynthesisAgent 按小标题整合，并强调「response MUST be grounded exclusively on the information provided」，不得加入外部知识。最后 SequentialAgent（ResearchAndSynthesisPipeline）先跑并行研究、再跑合并，并设为 root_agent。"
+        body: "原书第二个示例用 ADK 原语搭研究流水线：三个 LlmAgent 分别研究 renewable energy sources、electric vehicle technology、carbon capture methods，均用 gemini-2.0-flash 与 google_search，指令要求「1-2 sentences」「Output *only* the summary」，并把结果写入 output_key（renewable_energy_result 等）。ParallelAgent 名为 ParallelWebResearchAgent，并发运行三个研究者，全部写入 state 后结束。SynthesisAgent 按小标题整合，并强调「response MUST be grounded exclusively on the information provided」（意为：回复必须完全以所提供的信息为依据），不得加入外部知识。最后 SequentialAgent（ResearchAndSynthesisPipeline）先跑并行研究、再跑合并，并设为 root_agent。"
       },
       {
         heading: "一览：是什么、为什么、经验法则（At a Glance）",
@@ -550,7 +550,7 @@ root_agent = sequential_pipeline_agent`,
       },
       {
         heading: "生成者—评审者模型（Producer-Critic / Generator-Critic Model）",
-        body: "原书强调一种高效实现：把流程拆成 Producer 与 Critic 两个角色，也称 Generator-Critic 或 Producer-Reviewer。Producer 只负责初次执行，专注生成内容；Critic 唯一职责是评估 Producer 的输出，被赋予不同指令与人格，如「You are a senior software engineer」或「You are a meticulous fact-checker」，按事实准确性、代码质量、风格要求或完整性找缺陷并给结构化反馈。反馈再交回 Producer 生成修订版。原书认为这种职责分离之所以强大，是因为避免了 agent 审阅自己工作的认知偏差；两个独立人格（或两个不同 system prompt 的 LLM 调用）通常比单次自省更稳健、更无偏。"
+        body: "原书强调一种高效实现：把流程拆成 Producer 与 Critic 两个角色，也称 Generator-Critic 或 Producer-Reviewer。Producer 只负责初次执行，专注生成内容；Critic 唯一职责是评估 Producer 的输出，被赋予不同指令与人格，如「You are a senior software engineer」（意为：你是一名资深软件工程师）或「You are a meticulous fact-checker」（意为：你是一名一丝不苟的事实核查员），按事实准确性、代码质量、风格要求或完整性找缺陷并给结构化反馈。反馈再交回 Producer 生成修订版。原书认为这种职责分离之所以强大，是因为避免了 agent 审阅自己工作的认知偏差；两个独立人格（或两个不同 system prompt 的 LLM 调用）通常比单次自省更稳健、更无偏。"
       },
       {
         heading: "与目标、监控和记忆的协同（Goal Setting, Monitoring and Memory）",
@@ -562,7 +562,7 @@ root_agent = sequential_pipeline_agent`,
       },
       {
         heading: "动手代码示例：LangChain（Hands-On Code Example (LangChain)）",
-        body: "原书用 LangChain 与 GPT-4o 演示迭代反思，任务要求写 calculate_factorial：接受整数 n、算 n!、含清晰 docstring、处理 0! = 1、负数抛 ValueError。用 ChatOpenAI(model=\"gpt-4o\", temperature=0.1)，max_iterations=3，message_history 以 HumanMessage(task_prompt) 起头。首轮生成初稿，后续轮追加「Please refine the code using the critiques provided.」再调用。reflector_prompt 用 SystemMessage 塑造「senior software engineer and an expert in Python」人格，要求逐条列出 bugs、style issues、missing edge cases，若完美则只回复 'CODE_IS_PERFECT'；命中该短语即 break，否则把批评写回历史进入下一轮。"
+        body: "原书用 LangChain 与 GPT-4o 演示迭代反思，任务要求写 calculate_factorial：接受整数 n、算 n!、含清晰 docstring、处理 0! = 1、负数抛 ValueError。用 ChatOpenAI(model=\"gpt-4o\", temperature=0.1)，max_iterations=3，message_history 以 HumanMessage(task_prompt) 起头。首轮生成初稿，后续轮追加「Please refine the code using the critiques provided.」（意为：请根据所提供的批评意见改进代码。）再调用。reflector_prompt 用 SystemMessage 塑造「senior software engineer and an expert in Python」人格，要求逐条列出 bugs、style issues、missing edge cases，若完美则只回复 'CODE_IS_PERFECT'；命中该短语即 break，否则把批评写回历史进入下一轮。"
       },
       {
         heading: "动手代码示例：Google ADK（Hands-On Code Example (ADK)）",
@@ -760,11 +760,11 @@ review_pipeline = SequentialAgent(
       },
       {
         heading: "动手代码示例：CrewAI（Hands-On Code Example (CrewAI)）",
-        body: "原书的 CrewAI 示例用 @tool(\"Stock Price Lookup Tool\") 定义 get_stock_price(ticker: str) -> float，内置 simulated_prices：AAPL 178.15、GOOGL 1750.30、MSFT 425.50；查不到时 raise ValueError 而不是返回字符串，因为 agent 能处理异常并决定下一步。financial_analyst_agent 的 role 为 Senior Financial Analyst，goal 是用工具分析股票数据并报告关键价格，allow_delegation=False。analyze_aapl_task 的 description 要求用工具查 AAPL 并说明查不到时如何报告，expected_output 举例「The simulated stock price for AAPL is $178.15.」。Crew 装配 agent 与 task，main 先检查 OPENAI_API_KEY 再 kickoff()。原书强调返回干净数据（float）与标准错误更利于复用与错误处理。"
+        body: "原书的 CrewAI 示例用 @tool(\"Stock Price Lookup Tool\") 定义 get_stock_price(ticker: str) -> float，内置 simulated_prices：AAPL 178.15、GOOGL 1750.30、MSFT 425.50；查不到时 raise ValueError 而不是返回字符串，因为 agent 能处理异常并决定下一步。financial_analyst_agent 的 role 为 Senior Financial Analyst，goal 是用工具分析股票数据并报告关键价格，allow_delegation=False。analyze_aapl_task 的 description 要求用工具查 AAPL 并说明查不到时如何报告，expected_output 举例「The simulated stock price for AAPL is $178.15.」（意为：AAPL 的模拟股价为 178.15 美元。）。Crew 装配 agent 与 task，main 先检查 OPENAI_API_KEY 再 kickoff()。原书强调返回干净数据（float）与标准错误更利于复用与错误处理。"
       },
       {
         heading: "动手代码示例：Google ADK 内置工具（Hands-on code (Google ADK)）",
-        body: "原书给出多份 ADK 示例。基础搜索 agent 用 from google.adk.tools import google_search，root_agent 配置 gemini-2.0-flash-exp、指令与 tools=[google_search]，通过 InMemorySessionService 建会话，Runner 执行并取 final response，查询为「what's the latest ai news?」。代码执行示例用 BuiltInCodeExecutor()，LlmAgent 名为 calculator_agent，指令要求收到数学表达式就写并执行 Python 代码、只返回纯文本数值；主函数跑「Calculate the value of (5 + 7) * 3」与「What is 10 factorial?」，事件里打印 executable_code.code 与 code_execution_result。企业搜索示例用 VSearchAgent，datastore_id 取环境变量 DATASTORE_ID，流式输出并打印 grounding_metadata.grounding_attributions 的数量。"
+        body: "原书给出多份 ADK 示例。基础搜索 agent 用 from google.adk.tools import google_search，root_agent 配置 gemini-2.0-flash-exp、指令与 tools=[google_search]，通过 InMemorySessionService 建会话，Runner 执行并取 final response，查询为「what's the latest ai news?」（意为：最新的 AI 新闻是什么？）。代码执行示例用 BuiltInCodeExecutor()，LlmAgent 名为 calculator_agent，指令要求收到数学表达式就写并执行 Python 代码、只返回纯文本数值；主函数跑「Calculate the value of (5 + 7) * 3」与「What is 10 factorial?」，事件里打印 executable_code.code 与 code_execution_result。企业搜索示例用 VSearchAgent，datastore_id 取环境变量 DATASTORE_ID，流式输出并打印 grounding_metadata.grounding_attributions 的数量。"
       },
       {
         heading: "一览：是什么、为什么、经验法则（At a Glance）",
@@ -777,17 +777,17 @@ review_pipeline = SequentialAgent(
     ],
     deepIdea: [
       "原书论证从一个根本限制出发：LLM 是强大的文本生成器，但知识与外界断开、静态且止于训练数据，缺少行动或取实时信息的能力。Tool Use 以 Function Calling 搭桥，给出六步闭环：定义工具的名称、用途、参数类型与描述；模型据请求判断是否调用；生成含工具名与参数的 JSON；编排层拦截并执行；把结果作为 Observation 返回；模型据此形成最终回答或再调下一个工具。原书强调「tool calling」比「function calling」更贴切，因为工具还可以是 API endpoint、数据库请求，甚至指向另一个专用 agent 的指令，主 agent 因此成为数字资源生态的编排者。",
-      "原书细节密集：CrewAI 示例的 get_stock_price 内含 AAPL 178.15、GOOGL 1750.30、MSFT 425.50，查不到就 raise ValueError，任务要求输出形如「The simulated stock price for AAPL is $178.15.」；ADK 搜索 agent 用 gemini-2.0-flash-exp 配 google_search 回答「what's the latest ai news?」；代码执行 agent 用 BuiltInCodeExecutor 计算「(5 + 7) * 3」与「10 factorial」，在事件里分别打印 executable_code.code 与 code_execution_result；企业搜索用 VSearchAgent 加 DATASTORE_ID，并从 grounding_metadata 打印来源归属数量。LangChain 示例的 search_information 对 weather in london、capital of france、population of earth 有预设回答，其余走默认回复。",
+      "原书细节密集：CrewAI 示例的 get_stock_price 内含 AAPL 178.15、GOOGL 1750.30、MSFT 425.50，查不到就 raise ValueError，任务要求输出形如「The simulated stock price for AAPL is $178.15.」（意为：AAPL 的模拟股价为 178.15 美元。）；ADK 搜索 agent 用 gemini-2.0-flash-exp 配 google_search 回答「what's the latest ai news?」（意为：最新的 AI 新闻是什么？）；代码执行 agent 用 BuiltInCodeExecutor 计算「(5 + 7) * 3」与「10 factorial」，在事件里分别打印 executable_code.code 与 code_execution_result；企业搜索用 VSearchAgent 加 DATASTORE_ID，并从 grounding_metadata 打印来源归属数量。LangChain 示例的 search_information 对 weather in london、capital of france、population of earth 有预设回答，其余走默认回复。",
       "边界条件方面，原书点出 extension 与 function calling 的执行责任差异：Vertex AI 会自动执行 extensions，而 function calls 必须由用户或客户端手动执行。工具设计上它推荐返回干净数据（float）并抛出标准错误，而不是返回字符串，让 agent 能处理异常并决定下一步。原书此章LangChain代码块有两页被标记为 [EXTRACT_ERROR: 'bbox']，只能据其余文字概括；此外工具与运行环境需要凭据与沙箱（如内置代码执行的 sandbox Python interpreter），这些是原书明确提到的前提。"
     ],
     useCases: [
       {
         title: "外部信息检索",
-        detail: "天气 agent 使用接受地点、返回当前天气的天气 API。用户问「What's the weather in London?」，LLM 识别需要天气工具、以 London 调用、拿到数据后格式化成友好回答。这类用例专门获取训练数据中不存在的实时信息。"
+        detail: "天气 agent 使用接受地点、返回当前天气的天气 API。用户问「What's the weather in London?」（意为：伦敦天气怎么样？），LLM 识别需要天气工具、以 London 调用、拿到数据后格式化成友好回答。这类用例专门获取训练数据中不存在的实时信息。"
       },
       {
         title: "数据库与 API 交互",
-        detail: "电商 agent 调用 API 查库存、订单状态并处理支付。用户问「Is product X in stock?」，LLM 调库存 API，工具返回库存数量，LLM 再告知用户。原书把它列为对结构化数据做查询、更新或其他操作的典型场景。"
+        detail: "电商 agent 调用 API 查库存、订单状态并处理支付。用户问「Is product X in stock?」（意为：产品 X 有库存吗？），LLM 调库存 API，工具返回库存数量，LLM 再告知用户。原书把它列为对结构化数据做查询、更新或其他操作的典型场景。"
       },
       {
         title: "计算与数据分析",
@@ -795,11 +795,11 @@ review_pipeline = SequentialAgent(
       },
       {
         title: "发送通信",
-        detail: "个人助理 agent 配邮件发送 API。用户说「Send an email to John about the meeting tomorrow」，LLM 从请求中抽出收件人、主题与正文，调用邮件工具完成发送，把文本生成转化为真实动作。"
+        detail: "个人助理 agent 配邮件发送 API。用户说「Send an email to John about the meeting tomorrow」（意为：给 John 发一封关于明天会议的邮件），LLM 从请求中抽出收件人、主题与正文，调用邮件工具完成发送，把文本生成转化为真实动作。"
       },
       {
         title: "执行代码与控制设备",
-        detail: "编程助手用 code interpreter 运行用户给的 Python 片段并分析输出；智能家居 agent 用灯光控制 API 执行「Turn off the living room lights」，把命令与目标设备传给工具。原书以此说明工具使用覆盖数字与物理世界。"
+        detail: "编程助手用 code interpreter 运行用户给的 Python 片段并分析输出；智能家居 agent 用灯光控制 API 执行「Turn off the living room lights」（意为：关掉客厅的灯），把命令与目标设备传给工具。原书以此说明工具使用覆盖数字与物理世界。"
       }
     ],
     tradeoffs: [
@@ -1008,7 +1008,7 @@ await call_agent_async("What is 10 factorial?")`,
     ],
     deepIdea: [
       "原书用「organize a team offsite」说明什么是真正的规划：用户只定义 what（目标与预算、人数、日期等约束），agent 必须自己发现 how——先理解初始状态与目标状态（成功预订的 offsite），再找出连接两者的动作序列，而且计划是响应请求现场生成的，不是预先写好的脚本。适应性是标志：首选场地不可用或餐饮商订满时，agent 不直接失败，而是登记新约束、重新评估选项、提出替代场地或日期。但原书立刻给出边界：动态规划是专门工具，若解法已知且可重复，固定工作流更可靠；判断标准只有一句——how 需要被发现的才用规划。",
-      "机制层面，CrewAI 示例把规划写进任务结构：planner_writer_agent（gpt-4-turbo）的 Task 要求「Create a bullet-point plan for a summary on the topic: 'The importance of Reinforcement Learning in AI'」，再写约 200 词摘要，expected_output 明确分 ### Plan 与 ### Summary 两段，并用 Process.sequential 执行。Google DeepResearch 则把用户 prompt 分解成多点研究计划先交由用户审阅修改，批准后才开始迭代搜索，动态细化查询、识别知识缺口、交叉验证并消解矛盾，异步处理数百来源，最终产出带 citation、图表与 audio overview 的多页报告。",
+      "机制层面，CrewAI 示例把规划写进任务结构：planner_writer_agent（gpt-4-turbo）的 Task 要求「Create a bullet-point plan for a summary on the topic: 'The importance of Reinforcement Learning in AI'」（意为：针对主题「强化学习在 AI 中的重要性」先制定一份要点式计划），再写约 200 词摘要，expected_output 明确分 ### Plan 与 ### Summary 两段，并用 Process.sequential 执行。Google DeepResearch 则把用户 prompt 分解成多点研究计划先交由用户审阅修改，批准后才开始迭代搜索，动态细化查询、识别知识缺口、交叉验证并消解矛盾，异步处理数百来源，最终产出带 citation、图表与 audio overview 的多页报告。",
       "OpenAI Deep Research API 提供可编程入口：o3-deep-research-2025-06-26 负责高质量综合，o4-mini-deep-research-2025-06-26 面向延迟敏感场景；client.responses.create 传 developer 角色的 system_message 与 user_query、reasoning={\"summary\": \"auto\"} 与 web_search_preview 工具。原书强调两项优势：Transparency——推理、实际搜索查询与执行代码全部暴露，便于调试；Extensibility——支持 MCP 接入私有知识库。在竞争分析与学术文献综述中，它自动化的搜索—筛选循环能处理更多来源，减少选择偏差，但用户审阅计划与核对 citation 仍是必要环节。"
     ],
     useCases: [
@@ -1176,7 +1176,7 @@ print(search_step.action['query'], search_step.status)`,
       },
       {
         heading: "动手代码示例：Crew AI（Hands-on code (Crew AI)）",
-        body: "原书用 CrewAI 定义两个 agent 协作写 AI 趋势博客：researcher 的 role 为 Senior Research Analyst，goal 是找并总结最新 AI 趋势；writer 的 role 为 Technical Content Writer。research_task 要求「Research the top 3 emerging trends in Artificial Intelligence in 2024-2025. Focus on practical applications and potential impact」；writing_task 要求基于研究结果写 500 词博客，且 context=[research_task] 显式建立依赖。Crew 装配两 agent 两任务，process=Process.sequential，llm=ChatGoogleGenerativeAI(model=\"gemini-2.0-flash\")，verbose=2；main 先检查 GOOGLE_API_KEY 再 kickoff()。原书以此演示顺序交接式协作与任务依赖。"
+        body: "原书用 CrewAI 定义两个 agent 协作写 AI 趋势博客：researcher 的 role 为 Senior Research Analyst，goal 是找并总结最新 AI 趋势；writer 的 role 为 Technical Content Writer。research_task 要求「Research the top 3 emerging trends in Artificial Intelligence in 2024-2025. Focus on practical applications and potential impact」（意为：调研 2024–2025 年人工智能领域的前三大新兴趋势，重点关注实际应用与潜在影响）；writing_task 要求基于研究结果写 500 词博客，且 context=[research_task] 显式建立依赖。Crew 装配两 agent 两任务，process=Process.sequential，llm=ChatGoogleGenerativeAI(model=\"gemini-2.0-flash\")，verbose=2；main 先检查 GOOGLE_API_KEY 再 kickoff()。原书以此演示顺序交接式协作与任务依赖。"
       },
       {
         heading: "动手代码示例：Google ADK（Hands-on Code (Google ADK)）",
@@ -1193,7 +1193,7 @@ print(search_step.action['query'], search_step.status)`,
     ],
     deepIdea: [
       "原书论证从单体架构的瓶颈出发：定义良好的问题一个 agent 就够，但跨领域复杂任务需要把高层目标拆成离散子问题，分别交给拥有相应工具、数据访问或推理能力的 agent，例如 Research Agent、Data Analysis Agent、Synthesis Agent。它强调有效性不只来自分工，更取决于通信：需要标准化协议与共享本体，让 agent 交换数据、委派子任务、协调动作，最终输出才连贯。分布式结构带来模块化、可扩展性与鲁棒性，单个 agent 失败不必导致整体崩溃，群体表现还能产生超过任一成员的协同效应。",
-      "CrewAI 示例把协作落到博客生产：researcher（Senior Research Analyst）执行「Research the top 3 emerging trends in Artificial Intelligence in 2024-2025」任务，writer（Technical Content Writer）的 writing_task 要求写 500 词博客并通过 context=[research_task] 显式依赖研究成果，Crew 用 Process.sequential 与 gemini-2.0-flash 顺序编排。ADK 示例更丰富：TaskExecutor 继承 BaseAgent 自定义非 LLM 行为，coordinator 通过 sub_agents 建立父子关系并用 assert 验证；ConditionChecker 检查 state['status']，completed 时以 EventActions(escalate=True) 停止 StatusPoller 的 10 轮循环；ImageGen 被 AgentTool 包装后供 Artist 调用，返回 mock_image_data_for_a_cat_wearing_a_hat。",
+      "CrewAI 示例把协作落到博客生产：researcher（Senior Research Analyst）执行「Research the top 3 emerging trends in Artificial Intelligence in 2024-2025」（意为：调研 2024–2025 年人工智能领域的前三大新兴趋势）任务，writer（Technical Content Writer）的 writing_task 要求写 500 词博客并通过 context=[research_task] 显式依赖研究成果，Crew 用 Process.sequential 与 gemini-2.0-flash 顺序编排。ADK 示例更丰富：TaskExecutor 继承 BaseAgent 自定义非 LLM 行为，coordinator 通过 sub_agents 建立父子关系并用 assert 验证；ConditionChecker 检查 state['status']，completed 时以 EventActions(escalate=True) 停止 StatusPoller 的 10 轮循环；ImageGen 被 AgentTool 包装后供 Artist 调用，返回 mock_image_data_for_a_cat_wearing_a_hat。",
       "边界条件集中在通信结构的选择上：Network 点对点抗单点失败，但通信开销大且大网络中决策难以连贯；Supervisor 权限清晰却引入单点故障与瓶颈；Supervisor as a Tool 让上位 agent 提供资源与分析支持而不逐条下令，避免僵硬控制；Hierarchical 用多层 supervisor 管理可分解的复杂问题；Custom 能混合各种结构，但要求设计者深入理解通信协议、协调机制与涌现行为。原书强调最优选择取决于任务复杂度、agent 数量、自主程度、鲁棒性需求与可接受的通信开销。"
     ],
     useCases: [

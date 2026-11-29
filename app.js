@@ -587,11 +587,26 @@
     return match ? { zh: match[1].trim(), en: match[2].trim() } : { zh: String(text || ''), en: '' };
   }
 
+  function splitSentences(raw) {
+    const result = [];
+    let buffer = '';
+    let depth = 0;
+    for (let i = 0; i < raw.length; i += 1) {
+      const ch = raw[i];
+      if (ch === '「' || ch === '『' || ch === '（') depth += 1;
+      if (ch === '」' || ch === '』' || ch === '）') depth = Math.max(0, depth - 1);
+      buffer += ch;
+      if (depth === 0 && /[。！？；]/.test(ch)) { result.push(buffer); buffer = ''; }
+    }
+    if (buffer.trim()) result.push(buffer);
+    return result;
+  }
+
   function proseParagraphs(text, target) {
     const limit = target || 120;
     const raw = String(text || '').replace(/\s+/g, ' ').trim();
     if (!raw) return [];
-    const sentences = raw.match(/[^。！？；]+[。！？；]*/g) || [raw];
+    const sentences = splitSentences(raw);
     const paragraphs = [];
     let buffer = '';
     const flush = () => {
@@ -603,11 +618,23 @@
       const piece = sentence.trim();
       if (!piece) return;
       if (piece.length > limit * 1.8) {
-        const clauses = piece.split(/(?<=[，,])/);
-        clauses.forEach(clause => {
-          if (clause && (buffer + clause).length > limit && buffer) flush();
+        let depth = 0;
+        let clause = '';
+        for (let i = 0; i < piece.length; i += 1) {
+          const ch = piece[i];
+          if (ch === '「' || ch === '『' || ch === '（') depth += 1;
+          if (ch === '」' || ch === '』' || ch === '）') depth = Math.max(0, depth - 1);
+          clause += ch;
+          if (depth === 0 && /[，,]/.test(ch) && !/[」』）]/.test(piece[i - 1] || '')) {
+            if ((buffer + clause).length > limit && buffer) flush();
+            buffer += clause;
+            clause = '';
+          }
+        }
+        if (clause) {
+          if ((buffer + clause).length > limit && buffer) flush();
           buffer += clause;
-        });
+        }
         return;
       }
       if ((buffer + piece).length > limit && buffer) flush();
@@ -618,7 +645,16 @@
   }
 
   function proseHtml(text, target) {
-    return proseParagraphs(text, target).map(p => `<p>${esc(p)}</p>`).join('');
+    return proseParagraphs(text, target).map(p => {
+      const marked = String(p).replace(/「[^」]+」/g, (quote) => {
+        const words = (quote.match(/[A-Za-z]+/g) || []).length;
+        return words >= 6 ? '\u0001' + quote + '\u0002' : quote;
+      });
+      const html = esc(marked)
+        .replace(/\u0001/g, '<code class="quote-en">')
+        .replace(/\u0002/g, '</code>');
+      return `<p>${html}</p>`;
+    }).join('');
   }
 
   function deepAcc(index, label, body, anchor) {

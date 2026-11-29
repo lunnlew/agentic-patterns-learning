@@ -8,15 +8,15 @@ Object.assign(window.DEEP, {
       },
       {
         heading: "核心提示原则（Core Prompting Principles）",
-        body: "有效提示建立在几条跨模型、跨任务复杂度都成立的通用原则上。清晰与具体要求指令不含歧义，因为模型解释的是模式，多重解读会导致意外回答；要明确定义任务、输出格式与限制条件。简洁并不意味着牺牲具体性，指令应当直接，多余措辞和复杂句式会混淆主指令——让用户困惑的表达通常也会让模型困惑。作者列出一组推荐动词：Act、Analyze、Categorize、Classify、Compare、Create、Describe、Extract、Generate、Identify、List、Predict、Retrieve、Summarize、Translate、Write 等；相比「Think about summarizing this」，直接说「Summarize the following text」更有效，因为精确动词会激活相应训练数据与处理过程。指令优于约束：正面说明要做什么通常比罗列禁止事项更有效，过度依赖约束会让模型聚焦回避而非目标，但在安全与严格格式场景仍有必要。最后是实验与迭代：从草稿开始，测试、分析输出、找出不足再修改；模型版本、temperature、top-p 与措辞的细微变化都会改变结果，记录每次尝试至关重要。"
+        body: "有效提示建立在几条跨模型、跨任务复杂度都成立的通用原则上。清晰与具体要求指令不含歧义，因为模型解释的是模式，多重解读会导致意外回答；要明确定义任务、输出格式与限制条件。简洁并不意味着牺牲具体性，指令应当直接，多余措辞和复杂句式会混淆主指令——让用户困惑的表达通常也会让模型困惑。作者列出一组推荐动词：Act、Analyze、Categorize、Classify、Compare、Create、Describe、Extract、Generate、Identify、List、Predict、Retrieve、Summarize、Translate、Write 等；相比「Think about summarizing this」（意为：思考一下如何总结这个），直接说「Summarize the following text」（意为：总结以下文本）更有效，因为精确动词会激活相应训练数据与处理过程。指令优于约束：正面说明要做什么通常比罗列禁止事项更有效，过度依赖约束会让模型聚焦回避而非目标，但在安全与严格格式场景仍有必要。最后是实验与迭代：从草稿开始，测试、分析输出、找出不足再修改；模型版本、temperature、top-p 与措辞的细微变化都会改变结果，记录每次尝试至关重要。"
       },
       {
         heading: "基础提示技术：零次、一次与少样本（Basic Prompting Techniques）",
-        body: "零次提示（Zero-Shot）只给任务描述与输入，不提供任何输入输出示例，完全依赖预训练，例如「Translate the following English sentence to French: 'Hello, how are you?'」；它适合模型训练中大量见过的问题回答、文本补全与简单摘要，是最先尝试的快捷方式。一次提示（One-Shot）在任务前给一个示例，用于输出格式或风格较特殊的场景，例如先给「English: 'Thank you.' Spanish: 'Gracias.'」，再让模型补全「English: 'Please.' Spanish:」。少样本提示（Few-Shot）通常给三到五个输入输出对，以展示更清晰的模式，尤其适合分类、按 schema 抽取与特定风格生成。作者强调示例的质量与多样性：示例要准确、有代表性并覆盖边界情况，一个小错误就会让模型困惑；分类任务的示例应打乱不同类别的顺序，防止过拟合于排列顺序。随着 Gemini 等模型长上下文能力增强，还出现「many-shot」学习，可在提示中直接放入数百个例子来学习更 intricate 的模式。"
+        body: "零次提示（Zero-Shot）只给任务描述与输入，不提供任何输入输出示例，完全依赖预训练，例如「Translate the following English sentence to French: 'Hello, how are you?'」（意为：把下面的英文句子翻译成法语：“你好，你好吗？”）；它适合模型训练中大量见过的问题回答、文本补全与简单摘要，是最先尝试的快捷方式。一次提示（One-Shot）在任务前给一个示例，用于输出格式或风格较特殊的场景，例如先给「English: 'Thank you.' Spanish: 'Gracias.'」（意为：英文：“谢谢你。”；西班牙文：“谢谢。”），再让模型补全「English: 'Please.' Spanish:」（意为：英文：“请。”；西班牙文：待补全）。少样本提示（Few-Shot）通常给三到五个输入输出对，以展示更清晰的模式，尤其适合分类、按 schema 抽取与特定风格生成。作者强调示例的质量与多样性：示例要准确、有代表性并覆盖边界情况，一个小错误就会让模型困惑；分类任务的示例应打乱不同类别的顺序，防止过拟合于排列顺序。随着 Gemini 等模型长上下文能力增强，还出现「many-shot」学习，可在提示中直接放入数百个例子来学习更 intricate 的模式。"
       },
       {
         heading: "结构化提示：系统、角色与分隔符（Structuring Prompts）",
-        body: "除示例之外，提示的分区结构同样关键。系统提示（System prompting）设定整体上下文与目标，规定一次交互或会话中的行为、人设、语气与安全边界，例句为「You are a helpful and harmless AI assistant. Respond to all queries in a polite and informative manner. Do not generate content that is harmful, biased, or inappropriate」；作者还提到 Vertex AI Prompt Optimizer 可基于用户定义的指标与目标数据对系统提示做自动迭代优化。角色提示（Role prompting）赋予模型特定身份，如「Act as a travel guide」或「You are an expert data analyst」，也可指定风格为「a humorous and inspirational style」，例句是「Act as a seasoned travel blogger. Write a short, engaging paragraph about the best hidden gem in Rome」。分隔符则用三个反引号、XML 标签如 <instruction> 与 <article>，或 --- 标记，把指令、上下文、示例与输入在视觉和程序上分开，减少误读，例如把摘要要求放进 <instruction>、文章正文放进 <article>。"
+        body: "除示例之外，提示的分区结构同样关键。系统提示（System prompting）设定整体上下文与目标，规定一次交互或会话中的行为、人设、语气与安全边界，例句为「You are a helpful and harmless AI assistant. Respond to all queries in a polite and informative manner. Do not generate content that is harmful, biased, or inappropriate」（意为：你是一个乐于助人且无害的 AI 助手。请以礼貌且信息充分的方式回应所有询问。不要生成有害、有偏见或不恰当的内容）；作者还提到 Vertex AI Prompt Optimizer 可基于用户定义的指标与目标数据对系统提示做自动迭代优化。角色提示（Role prompting）赋予模型特定身份，如「Act as a travel guide」（意为：扮演一名导游）或「You are an expert data analyst」（意为：你是一名数据分析专家），也可指定风格为「a humorous and inspirational style」（意为：一种幽默且鼓舞人心的风格），例句是「Act as a seasoned travel blogger. Write a short, engaging paragraph about the best hidden gem in Rome」（意为：扮演一位经验丰富的旅行博主，写一段简短、引人入胜的段落，介绍罗马最棒的隐藏瑰宝）。分隔符则用三个反引号、XML 标签如 <instruction> 与 <article>，或 --- 标记，把指令、上下文、示例与输入在视觉和程序上分开，减少误读，例如把摘要要求放进 <instruction>、文章正文放进 <article>。"
       },
       {
         heading: "上下文工程（Context Engineering）",
@@ -24,15 +24,15 @@ Object.assign(window.DEEP, {
       },
       {
         heading: "结构化输出与 Pydantic（Structured Output）",
-        body: "提示的目标常不是自由文本，而是 JSON、XML、CSV 或 Markdown 表格等机器可读格式；显式规定格式并给出 schema 或示例，可引导模型组织响应，便于后续系统解析，并在抽取数据时抑制幻觉。原书示例要求从「Contact John Smith at 123 Main St, Anytown, CA or call (555) 123-4567.」中抽取并按 name、address、phone_number 三个键返回 JSON。更进一步，可用 Pydantic 把 LLM 输出填充为对象：定义 User(BaseModel)，字段含 name、email: EmailStr、date_of_birth: Optional[date]、interests: List[str]，再用 model_validate_json 一步完成解析与校验，非法输入抛 ValidationError；XML 可用 xmltodict 转字典并借 Field aliases 映射到对象字段。作者称这种在系统边界「parse, don't validate」的做法能保证组件间互操作性，让 LLM 输出可靠地传给函数、API 或数据处理流水线。"
+        body: "提示的目标常不是自由文本，而是 JSON、XML、CSV 或 Markdown 表格等机器可读格式；显式规定格式并给出 schema 或示例，可引导模型组织响应，便于后续系统解析，并在抽取数据时抑制幻觉。原书示例要求从「Contact John Smith at 123 Main St, Anytown, CA or call (555) 123-4567.」（意为：联系加州安尼敦主街 123 号的约翰·史密斯，或拨打 (555) 123-4567。）中抽取并按 name、address、phone_number 三个键返回 JSON。更进一步，可用 Pydantic 把 LLM 输出填充为对象：定义 User(BaseModel)，字段含 name、email: EmailStr、date_of_birth: Optional[date]、interests: List[str]，再用 model_validate_json 一步完成解析与校验，非法输入抛 ValidationError；XML 可用 xmltodict 转字典并借 Field aliases 映射到对象字段。作者称这种在系统边界「parse, don't validate」（意为：先解析，后校验）的做法能保证组件间互操作性，让 LLM 输出可靠地传给函数、API 或数据处理流水线。"
       },
       {
         heading: "思维链与自洽性（Chain of Thought & Self-Consistency）",
-        body: "CoT 要求模型在给出答案前显式生成中间推理步骤，即「think step by step」，模拟人类把问题拆成小块逐步求解。它有变体：Zero-Shot CoT 仅追加「Let's think step by step」，原书例子是 60 英里每小时行驶 240 英里需多久；Few-Shot CoT 则给出含输入、逐步推理与最终输出的多个例子，如三个连续整数和为 36 解得 11、12、13，Sarah 有 5 个苹果买 8 个吃 3 个剩 10 个。CoT 实现成本低、无需微调，能提升可解释性与跨模型版本的鲁棒性，代价是输出变长、token 与响应时间上升；作者建议把答案放在推理之后，并对单一正确答案的任务设 temperature=0。Self-Consistency 在 CoT 基础上用更高温度多次采样不同推理路径，抽取各路径答案后多数投票：对「All birds can fly」三次运行得到 True、False、True，最终取 True。它给出答案正确的伪概率，但需多次运行同一查询，计算成本明显更高。"
+        body: "CoT 要求模型在给出答案前显式生成中间推理步骤，即「think step by step」（意为：一步步思考），模拟人类把问题拆成小块逐步求解。它有变体：Zero-Shot CoT 仅追加「Let's think step by step」（意为：让我们一步步思考），原书例子是 60 英里每小时行驶 240 英里需多久；Few-Shot CoT 则给出含输入、逐步推理与最终输出的多个例子，如三个连续整数和为 36 解得 11、12、13，Sarah 有 5 个苹果买 8 个吃 3 个剩 10 个。CoT 实现成本低、无需微调，能提升可解释性与跨模型版本的鲁棒性，代价是输出变长、token 与响应时间上升；作者建议把答案放在推理之后，并对单一正确答案的任务设 temperature=0。Self-Consistency 在 CoT 基础上用更高温度多次采样不同推理路径，抽取各路径答案后多数投票：对「All birds can fly」（意为：所有的鸟都会飞）三次运行得到 True、False、True，最终取 True。它给出答案正确的伪概率，但需多次运行同一查询，计算成本明显更高。"
       },
       {
         heading: "后退提示与思维树（Step-Back Prompting & Tree of Thoughts）",
-        body: "后退提示先让模型考虑与任务相关的一般原则或概念，再把该回答作为上下文解决具体问题，以激活背景知识、减少表层元素影响并缓解偏差。原书例子是先问「What are the key factors that make a good detective story?」，模型列出 red herrings、compelling motive、flawed protagonist、logical clues、satisfying resolution 等要素，再把这份回答连同「write a short plot summary for a new mystery novel set in a small town」一起提交。思维树（ToT）把线性 CoT 扩展为树结构：每个节点是一个 thought，即作为中间步骤的连贯语言序列，从节点可分支探索替代路径，适合需要探索、回溯与多方案评估的问题。原书以「Develop three different possible endings for a story based on these plot points」为例，说明 ToT 能从关键转折点展开不同叙事分支，甚至从初始错误中恢复；但它比线性 CoT 更耗算力、实现更复杂。"
+        body: "后退提示先让模型考虑与任务相关的一般原则或概念，再把该回答作为上下文解决具体问题，以激活背景知识、减少表层元素影响并缓解偏差。原书例子是先问「What are the key factors that make a good detective story?」（意为：一部好的侦探小说有哪些关键因素？），模型列出 red herrings、compelling motive、flawed protagonist、logical clues、satisfying resolution 等要素，再把这份回答连同「write a short plot summary for a new mystery novel set in a small town」（意为：为一部以小镇为背景的新悬疑小说写一段简短的情节摘要）一起提交。思维树（ToT）把线性 CoT 扩展为树结构：每个节点是一个 thought，即作为中间步骤的连贯语言序列，从节点可分支探索替代路径，适合需要探索、回溯与多方案评估的问题。原书以「Develop three different possible endings for a story based on these plot points」（意为：根据这些情节点为故事构思三种不同的可能结局）为例，说明 ToT 能从关键转折点展开不同叙事分支，甚至从初始错误中恢复；但它比线性 CoT 更耗算力、实现更复杂。"
       },
       {
         heading: "工具调用与 ReAct（Tool Use / Function Calling & ReAct）",
@@ -40,38 +40,38 @@ Object.assign(window.DEEP, {
       },
       {
         heading: "自动提示工程与 DSPy（APE / Programmatic Prompt Optimization）",
-        body: "APE 用语言模型自身生成、评估与精炼提示：元模型根据任务描述产生多个候选提示，用输出质量（如 BLEU、ROUGE 或人工评估）在给定输入集上打分，选出最佳者并进一步精炼；原书例子是开发者给出「I need a prompt that can extract the date and sender from an email」，系统生成多个候选并在样邮件上测试。DSPy 则把提示当作可自动优化的程序模块，核心是两件东西：Goldset 即高质量输入输出对构成的基准真值，Objective Function 即把输出与金标准比对并打分的指标；贝叶斯优化器据此系统精炼提示，有两种策略——Few-Shot Example Optimization 从 goldset 程序化采样不同示例组合并测试，Instructional Prompt Optimization 用 LLM 作为元模型迭代改写措辞、语气与结构。两者结合可同时优化「给什么指令」与「展示哪些例子」，把手工试错变成数据驱动的过程。"
+        body: "APE 用语言模型自身生成、评估与精炼提示：元模型根据任务描述产生多个候选提示，用输出质量（如 BLEU、ROUGE 或人工评估）在给定输入集上打分，选出最佳者并进一步精炼；原书例子是开发者给出「I need a prompt that can extract the date and sender from an email」（意为：我需要一个能从邮件中提取日期和发件人的提示词），系统生成多个候选并在样邮件上测试。DSPy 则把提示当作可自动优化的程序模块，核心是两件东西：Goldset 即高质量输入输出对构成的基准真值，Objective Function 即把输出与金标准比对并打分的指标；贝叶斯优化器据此系统精炼提示，有两种策略——Few-Shot Example Optimization 从 goldset 程序化采样不同示例组合并测试，Instructional Prompt Optimization 用 LLM 作为元模型迭代改写措辞、语气与结构。两者结合可同时优化「给什么指令」与「展示哪些例子」，把手工试错变成数据驱动的过程。"
       },
       {
         heading: "迭代、反例、类比与分解（Iterative Refinement / Negative Examples / Analogies / Factored Cognition）",
-        body: "迭代精炼是人工驱动的循环：原书用三个步骤展示咖啡机文案的改进——先「Write a product description for a new type of coffee maker」过于笼统，再加「Highlight its speed and ease of cleaning」仍缺细节，最终指定「SpeedClean Coffee Pro」、两分钟内煮好一壶、自清洁循环并面向忙碌专业人士，结果明显贴近期望。反例在少数场景有用：要求列出巴黎景点但「Do NOT include the Eiffel Tower」，并给出不该生成的输出示例，以划清边界。类比用熟悉事物框定任务，如「data chef」把原始数据当作食材，做出突出趋势这一关键风味的「summary dish」报告。分解（Factored Cognition）针对极复杂任务：写研究论文拆成生成详细大纲、按大纲写引言、写「Impact on White-Collar Jobs」等各节、最后合并并写结论；它强调有意识地把问题拆开分别提示，与提示链和规划相关。"
+        body: "迭代精炼是人工驱动的循环：原书用三个步骤展示咖啡机文案的改进——先「Write a product description for a new type of coffee maker」（意为：为一款新型咖啡机写一份产品描述）过于笼统，再加「Highlight its speed and ease of cleaning」（意为：突出它的速度优势和易于清洁的特点）仍缺细节，最终指定「SpeedClean Coffee Pro」、两分钟内煮好一壶、自清洁循环并面向忙碌专业人士，结果明显贴近期望。反例在少数场景有用：要求列出巴黎景点但「Do NOT include the Eiffel Tower」（意为：不要包含埃菲尔铁塔），并给出不该生成的输出示例，以划清边界。类比用熟悉事物框定任务，如「data chef」把原始数据当作食材，做出突出趋势这一关键风味的「summary dish」报告。分解（Factored Cognition）针对极复杂任务：写研究论文拆成生成详细大纲、按大纲写引言、写「Impact on White-Collar Jobs」等各节、最后合并并写结论；它强调有意识地把问题拆开分别提示，与提示链和规划相关。"
       },
       {
         heading: "RAG、用户画像与 Google Gems（RAG / Persona Pattern / Gems）",
-        body: "RAG 在提示时让模型访问外部、最新或领域专属信息：用户提问后系统先从数据库、文档集或网页检索相关资料，再把这些资料作为上下文写入提示，从而缓解幻觉并覆盖训练数据之外的知识；原书例子是问「What are the new features in the latest version of Python library 'X'?」，系统检索文档库后把片段插入提示再让模型解释新特性。用户画像模式（Persona Pattern）与角色提示相反，它描述的是受众而非模型：例如「target audience is a high school student with no prior knowledge of the subject. Explain it simply and use analogies」，使输出在语言、复杂度与语气上贴合读者。Google Gems 是用户可配置的专用 Gemini 实例，用一组显式指令确立用途、风格与知识域，可做成只引用特定库的代码解释器、只生成摘要不加推测的数据分析器或遵循正式风格指南的翻译器；持久的任务上下文免去每次重复交代，让通用模型转为专用的预定义功能。"
+        body: "RAG 在提示时让模型访问外部、最新或领域专属信息：用户提问后系统先从数据库、文档集或网页检索相关资料，再把这些资料作为上下文写入提示，从而缓解幻觉并覆盖训练数据之外的知识；原书例子是问「What are the new features in the latest version of Python library 'X'?」（意为：Python 库“X”的最新版本有哪些新特性？），系统检索文档库后把片段插入提示再让模型解释新特性。用户画像模式（Persona Pattern）与角色提示相反，它描述的是受众而非模型：例如「target audience is a high school student with no prior knowledge of the subject. Explain it simply and use analogies」（意为：目标受众是对该主题没有任何基础知识的高中生，请简单地解释并使用类比），使输出在语言、复杂度与语气上贴合读者。Google Gems 是用户可配置的专用 Gemini 实例，用一组显式指令确立用途、风格与知识域，可做成只引用特定库的代码解释器、只生成摘要不加推测的数据分析器或遵循正式风格指南的翻译器；持久的任务上下文免去每次重复交代，让通用模型转为专用的预定义功能。"
       },
       {
         heading: "元提示、特定任务与最佳实践（Meta Prompting / Specific Tasks / Best Practices）",
-        body: "元提示让 LLM 反过来帮助改进提示：把现有提示、目标任务和当前输出及其不足一起交给 Gemini 等模型，请它分析歧义、不具体或低效措辞，并建议加分隔符、明确输出格式、换更有效的人设或补少样本示例；好处是加速迭代、发现盲点、提供学习机会与可扩展性，但建议并非总是对的，仍须像人工提示一样测试。针对特定任务，代码提示覆盖写码、解释、翻译与调试，原书例句包括「Write a Python function that takes a list of numbers and returns the average」及排查 NameError；多模态提示则把图像与文本组合，如给出图表图片请模型解释流程或生成描述。最佳实践要求：给示例、设计简洁、明确输出、指令优于约束、控制最大 token、在提示中用变量而非硬编码、尝试不同输入格式与语气、分类少样本打乱类别、随模型更新复测、尝试 JSON/XML 输出、与其他工程师协作、CoT 答案置于推理后且单一答案任务设 temperature=0、记录并保存提示到代码库、生产系统用自动测试与评估监控表现。"
+        body: "元提示让 LLM 反过来帮助改进提示：把现有提示、目标任务和当前输出及其不足一起交给 Gemini 等模型，请它分析歧义、不具体或低效措辞，并建议加分隔符、明确输出格式、换更有效的人设或补少样本示例；好处是加速迭代、发现盲点、提供学习机会与可扩展性，但建议并非总是对的，仍须像人工提示一样测试。针对特定任务，代码提示覆盖写码、解释、翻译与调试，原书例句包括「Write a Python function that takes a list of numbers and returns the average」（意为：编写一个 Python 函数，接收一个数字列表并返回其平均值）及排查 NameError；多模态提示则把图像与文本组合，如给出图表图片请模型解释流程或生成描述。最佳实践要求：给示例、设计简洁、明确输出、指令优于约束、控制最大 token、在提示中用变量而非硬编码、尝试不同输入格式与语气、分类少样本打乱类别、随模型更新复测、尝试 JSON/XML 输出、与其他工程师协作、CoT 答案置于推理后且单一答案任务设 temperature=0、记录并保存提示到代码库、生产系统用自动测试与评估监控表现。"
       }
     ],
     deepIdea: [
-      "附录 A 把提示工程论证为智能体系统的地基而非边缘技巧。作者从最朴素的 Zero-Shot 讲起：只给任务描述与输入，例如「Translate the following English sentence to French: 'Hello, how are you?'」，完全依赖预训练；随后 One-Shot 用一个输入输出对示范格式（Thank you. → Gracias.），Few-Shot 则给三到五个例子，并强调情感分类示例要打乱 POSITIVE、NEUTRAL、NEGATIVE 的顺序，防止模型对排列过拟合。随着 Gemini 等模型长上下文能力增强，作者提出 many-shot 学习，可在提示中直接放入数百个例子来学习更复杂模式。这条演进线的核心论点是：示例的数量、质量与多样性决定模型能否稳定复现期望行为；示例中的一个小错误就足以把模型带偏，因此高质量、覆盖边界情况的样本比堆数量更重要。",
-      "机制层面，附录给出一套分层构造法。先用系统提示设定整体行为与安全边界，用角色提示（「Act as a seasoned travel blogger」）聚焦专业视角，再用 XML 标签 <instruction>、<article> 或三个反引号分隔指令与材料；上下文工程进一步把检索文档、工具输出、用户身份与交互历史在运行时组装进提示，并以 Vertex AI Prompt Optimizer 建立反馈回路。推理侧，CoT 通过「Let's think step by step」让模型外化中间步骤：60 英里每小时跑 240 英里需 4 小时，三个连续整数和为 36 解得 11、12、13；作者建议把答案放在推理之后，并对单一正确答案的任务设 temperature=0。Self-Consistency 则以更高温度采样多条路径再多数投票，例如「All birds can fly」三次运行得到 True、False、True，最终取 True；ReAct 再用 Thought—Action—Observation 循环把推理与 Search 等工具调用交错起来。",
+      "附录 A 把提示工程论证为智能体系统的地基而非边缘技巧。作者从最朴素的 Zero-Shot 讲起：只给任务描述与输入，例如「Translate the following English sentence to French: 'Hello, how are you?'」（意为：把下面的英文句子翻译成法语：“你好，你好吗？”），完全依赖预训练；随后 One-Shot 用一个输入输出对示范格式（Thank you. → Gracias.），Few-Shot 则给三到五个例子，并强调情感分类示例要打乱 POSITIVE、NEUTRAL、NEGATIVE 的顺序，防止模型对排列过拟合。随着 Gemini 等模型长上下文能力增强，作者提出 many-shot 学习，可在提示中直接放入数百个例子来学习更复杂模式。这条演进线的核心论点是：示例的数量、质量与多样性决定模型能否稳定复现期望行为；示例中的一个小错误就足以把模型带偏，因此高质量、覆盖边界情况的样本比堆数量更重要。",
+      "机制层面，附录给出一套分层构造法。先用系统提示设定整体行为与安全边界，用角色提示（「Act as a seasoned travel blogger」（意为：扮演一位经验丰富的旅行博主））聚焦专业视角，再用 XML 标签 <instruction>、<article> 或三个反引号分隔指令与材料；上下文工程进一步把检索文档、工具输出、用户身份与交互历史在运行时组装进提示，并以 Vertex AI Prompt Optimizer 建立反馈回路。推理侧，CoT 通过「Let's think step by step」（意为：让我们一步步思考）让模型外化中间步骤：60 英里每小时跑 240 英里需 4 小时，三个连续整数和为 36 解得 11、12、13；作者建议把答案放在推理之后，并对单一正确答案的任务设 temperature=0。Self-Consistency 则以更高温度采样多条路径再多数投票，例如「All birds can fly」（意为：所有的鸟都会飞）三次运行得到 True、False、True，最终取 True；ReAct 再用 Thought—Action—Observation 循环把推理与 Search 等工具调用交错起来。",
       "作者明确划出边界与代价。CoT 提升可解释性与跨版本鲁棒性，但生成推理步骤会增加 token 消耗、成本与响应时间；Self-Consistency 要多次运行同一查询，代价更高，且简单多数投票并未衡量推理质量，原书也提醒更精细的做法应对推理质量加权。ToT 支持分支、回溯与多路径评估，适合探索型任务，却比线性 CoT 更耗算力、更难实现。上下文工程引入隐式数据（身份、历史、环境状态）时带来隐私与伦理问题，企业、医疗、金融场景必须有治理机制。元提示虽能加速迭代、发现盲点，但模型建议并非总正确，仍需测试。结论是：结构化输出加 Pydantic 校验不是便利而是刚需，否则智能体内部组件无法可靠传递数据；ReAct 与函数调用是智能体的「手」，RAG 与上下文工程是「感官」，共同把概率性文本生成转化为可信赖的认知引擎。"
     ],
     useCases: [
       {
         title: "情感分类的少样本提示",
-        detail: "原书要求把影评归为 POSITIVE、NEUTRAL 或 NEGATIVE，给出示例：'The acting was superb and the story was engaging.' → POSITIVE，'It was okay, nothing special.' → NEUTRAL，'I found the plot confusing and the characters unlikable.' → NEGATIVE，再让模型判断 'The visuals were stunning, but the dialogue was weak.'。输入是带标签的若干评论，输出是类别标签；作者要求打乱类别顺序、保证示例质量与多样性，以 generalize 到未见过的评论。"
+        detail: "原书要求把影评归为 POSITIVE、NEUTRAL 或 NEGATIVE，给出示例：'The acting was superb and the story was engaging.'（意为：表演精彩，故事引人入胜。） → POSITIVE，'It was okay, nothing special.'（意为：还行，没什么特别之处。） → NEUTRAL，'I found the plot confusing and the characters unlikable.'（意为：我觉得情节混乱，人物也不讨喜。） → NEGATIVE，再让模型判断 'The visuals were stunning, but the dialogue was weak.'（意为：画面很惊艳，但对白很弱。）。输入是带标签的若干评论，输出是类别标签；作者要求打乱类别顺序、保证示例质量与多样性，以 generalize 到未见过的评论。"
       },
       {
         title: "从文本抽取结构化信息并校验",
-        detail: "输入「Contact John Smith at 123 Main St, Anytown, CA or call (555) 123-4567.」，提示要求返回含 name、address、phone_number 的 JSON；随后把 JSON 交给 Pydantic 的 User.model_validate_json 完成解析与类型校验，例如把 date_of_birth 字符串转成 datetime.date，非法数据抛 ValidationError。这个用例展示结构化输出如何让 LLM 结果成为下游流水线的可靠输入。"
+        detail: "输入「Contact John Smith at 123 Main St, Anytown, CA or call (555) 123-4567.」（意为：联系加州安尼敦主街 123 号的约翰·史密斯，或拨打 (555) 123-4567。），提示要求返回含 name、address、phone_number 的 JSON；随后把 JSON 交给 Pydantic 的 User.model_validate_json 完成解析与类型校验，例如把 date_of_birth 字符串转成 datetime.date，非法数据抛 ValidationError。这个用例展示结构化输出如何让 LLM 结果成为下游流水线的可靠输入。"
       },
       {
         title: "天气查询的函数调用",
-        detail: "系统向模型描述工具 get_current_weather，它接受字符串参数 city。用户问「What's the weather like in London right now?」时，模型不直接回答也不自行执行，而是输出含 tool_code、tool_name 与 parameters.city=London 的 JSON；agentic 系统据此调用工具并把天气结果回灌给模型，再生成最终答复。这让模型能用外部实时能力而不伪造数据。"
+        detail: "系统向模型描述工具 get_current_weather，它接受字符串参数 city。用户问「What's the weather like in London right now?」（意为：伦敦现在天气怎么样？）时，模型不直接回答也不自行执行，而是输出含 tool_code、tool_name 与 parameters.city=London 的 JSON；agentic 系统据此调用工具并把天气结果回灌给模型，再生成最终答复。这让模型能用外部实时能力而不伪造数据。"
       },
       {
         title: "ReAct 驱动的信息检索",
@@ -79,7 +79,7 @@ Object.assign(window.DEEP, {
       },
       {
         title: "RAG 回答库版本特性问题",
-        detail: "用户问「What are the new features in the latest version of the Python library 'X'?」；系统先在文档数据库中检索「Python library X latest features」，把命中的文档片段作为上下文插入提示，再让模型基于片段解释新特性。输入是问题加检索片段，输出是有依据的答案，从而缓解幻觉并覆盖训练数据之后的更新内容。"
+        detail: "用户问「What are the new features in the latest version of the Python library 'X'?」（意为：Python 库“X”的最新版本有哪些新特性？）；系统先在文档数据库中检索「Python library X latest features」（意为：Python 库 X 的最新特性），把命中的文档片段作为上下文插入提示，再让模型基于片段解释新特性。输入是问题加检索片段，输出是有依据的答案，从而缓解幻觉并覆盖训练数据之后的更新内容。"
       }
     ],
     tradeoffs: [
@@ -134,7 +134,7 @@ except ValidationError as e:
       }
     ],
     pitfalls: [
-      "指令含糊或依赖假设：模型解释的是模式，多重解读会导致意外回答；原书要求明确定义任务、输出格式与限制，避免「Think about summarizing this」这类含糊说法。",
+      "指令含糊或依赖假设：模型解释的是模式，多重解读会导致意外回答；原书要求明确定义任务、输出格式与限制，避免「Think about summarizing this」（意为：思考一下如何总结这个）这类含糊说法。",
       "过度依赖负面约束：过多「不要做什么」会让模型聚焦回避而非目标。原书主张指令优于约束，负面示例只宜谨慎用于划清边界，如巴黎景点不包含 Eiffel Tower。",
       "少样本示例质量差或顺序固定：一个小错误就能让模型困惑；分类任务若类别顺序固定会过拟合于排列，原书建议打乱不同类别示例的顺序。",
       "把答案放在推理之前：原书指出推理步骤的生成会影响后续 token 对答案的预测，因此 CoT 必须把最终答案置于推理之后；单一正确答案任务还应设 temperature=0。",
@@ -166,7 +166,7 @@ except ValidationError as e:
       brief: "构建一个对同一分类任务比较 Zero-Shot、One-Shot、Few-Shot、Zero-Shot CoT 与 Self-Consistency 的实验台：提示模板存成代码文件、输出用 Pydantic 校验、记录每次尝试的准确率与 token 成本，解决「凭感觉选提示」的问题，让提示优化成为可复现的实验。",
       steps: [
         "选定影评三分类任务与 30 条带标签样本，固定评测集与随机种子。",
-        "按原书措辞实现五种策略：零次、一次、少样本（打乱类别顺序）、追加 Let's think step by step、三路高温度采样加多数投票。",
+        "按原书措辞实现五种策略：零次、一次、少样本（打乱类别顺序）、追加 Let's think step by step（意为：让我们一步步思考）、三路高温度采样加多数投票。",
         "为输出定义 Pydantic 模型（sentiment 为枚举），用 model_validate_json 校验并统计非法输出率。",
         "把提示、temperature、top-p 与结果写入结构化日志，CoT 与单一答案任务设 temperature=0。",
         "汇总各策略准确率、平均 token 与延迟，生成对比表并给出推荐策略。"
@@ -202,7 +202,7 @@ except ValidationError as e:
       },
       {
         heading: "Vibe Coding 与结论（Vibe Coding / Key Takeaways / Conclusion）",
-        body: "Vibe coding 是软件构建的新范式：开发者不再写精确的分步规格，而是给出高层目标或「vibe」，由 AI 生成代码；其特点是会话式提示（如「Create a simple, modern-looking landing page for a new app」）、自然语言迭代反馈（「make the buttons blue」）、把 AI 当作提出未考虑方案的创意伙伴、聚焦「what」而非「how」，以及用 memory banks 保存风格与项目约束以维持长交互的一致性。原书 key takeaways 强调：agent 正从自动化走向像人一样用 GUI 控制软件，下一前沿是 Astra 这类用摄像头与麦克风理解物理环境的系统，大公司正融合数字与物理能力打造通用助手，形成主动、情境感知的 AI 伙伴。结论是：视觉感知让 agent 绕过传统 API 操作软件，多模态实时理解正把 agent 推向日常任务，vibe coding 又反过来重塑软件创造本身。"
+        body: "Vibe coding 是软件构建的新范式：开发者不再写精确的分步规格，而是给出高层目标或「vibe」，由 AI 生成代码；其特点是会话式提示（如「Create a simple, modern-looking landing page for a new app」（意为：为一个新应用创建一个简单、外观现代的落地页））、自然语言迭代反馈（「make the buttons blue」（意为：把按钮改成蓝色））、把 AI 当作提出未考虑方案的创意伙伴、聚焦「what」而非「how」，以及用 memory banks 保存风格与项目约束以维持长交互的一致性。原书 key takeaways 强调：agent 正从自动化走向像人一样用 GUI 控制软件，下一前沿是 Astra 这类用摄像头与麦克风理解物理环境的系统，大公司正融合数字与物理能力打造通用助手，形成主动、情境感知的 AI 伙伴。结论是：视觉感知让 agent 绕过传统 API 操作软件，多模态实时理解正把 agent 推向日常任务，vibe coding 又反过来重塑软件创造本身。"
       }
     ],
     deepIdea: [
@@ -322,7 +322,7 @@ for step in plan:
       },
       {
         heading: "Google ADK（Google's Agent Development Kit）",
-        body: "ADK 是构建与部署多智能体应用的高层、结构化框架。原书强调它与 LangChain/LangGraph 的定位差异：后者提供智能体内部逻辑的基础构件，ADK 则提供 opinionated、面向生产的编排模式，不必逐个定义节点与边，而是内建 SequentialAgent、ParallelAgent 等预置架构，围绕一支 agent「团队」组织，由主 agent 向专业子 agent 分派任务，状态与会话由框架隐式管理，更内聚但粒度更粗。原书用比喻说明：LangGraph 给出设计单个机器人或团队精细连线的详细工具，ADK 则像一条工厂装配线，用于构建和管理一支已经知道如何协作的机器人队伍。代码用 from google.adk.agents import LlmAgent 与 google_search 工具创建 LlmAgent，model 为 gemini-2.0-flash-exp，instruction 要求「Respond to the query using google search」，从而得到搜索增强的 agent。"
+        body: "ADK 是构建与部署多智能体应用的高层、结构化框架。原书强调它与 LangChain/LangGraph 的定位差异：后者提供智能体内部逻辑的基础构件，ADK 则提供 opinionated、面向生产的编排模式，不必逐个定义节点与边，而是内建 SequentialAgent、ParallelAgent 等预置架构，围绕一支 agent「团队」组织，由主 agent 向专业子 agent 分派任务，状态与会话由框架隐式管理，更内聚但粒度更粗。原书用比喻说明：LangGraph 给出设计单个机器人或团队精细连线的详细工具，ADK 则像一条工厂装配线，用于构建和管理一支已经知道如何协作的机器人队伍。代码用 from google.adk.agents import LlmAgent 与 google_search 工具创建 LlmAgent，model 为 gemini-2.0-flash-exp，instruction 要求「Respond to the query using google search」（意为：使用 Google 搜索来回答该查询），从而得到搜索增强的 agent。"
       },
       {
         heading: "CrewAI（Crew.AI）",
@@ -342,7 +342,7 @@ for step in plan:
       }
     ],
     deepIdea: [
-      "附录 C 用一条清晰的轴线组织框架：抽象层次由低到高。最底层 LangChain 的 LCEL 把 prompt、model、output_parse 用管道符串成链，面向 DAG 工作流，适合简单 RAG、摘要与 JSON 抽取；原书特别标注其示例「not runnable code, just illustrates the flow」，说明它只是示意线性流动。LangGraph 在其上引入节点、条件边、循环与显式持久状态，用对照表写明两者差异：Chain 对节点图、线性 DAG 对有环图、基本无状态对显式状态对象、简单序列对复杂动态 agent；适用多智能体 supervisor、Plan-and-Execute 与 Human-in-the-Loop。原书随后用并行 StateGraph 演示三个 LLM 节点同时写笑话、故事、诗，全部由 START 触发并汇入 aggregator 后到 END。",
+      "附录 C 用一条清晰的轴线组织框架：抽象层次由低到高。最底层 LangChain 的 LCEL 把 prompt、model、output_parse 用管道符串成链，面向 DAG 工作流，适合简单 RAG、摘要与 JSON 抽取；原书特别标注其示例「not runnable code, just illustrates the flow」（意为：不可运行的代码，仅用于说明流程），说明它只是示意线性流动。LangGraph 在其上引入节点、条件边、循环与显式持久状态，用对照表写明两者差异：Chain 对节点图、线性 DAG 对有环图、基本无状态对显式状态对象、简单序列对复杂动态 agent；适用多智能体 supervisor、Plan-and-Execute 与 Human-in-the-Loop。原书随后用并行 StateGraph 演示三个 LLM 节点同时写笑话、故事、诗，全部由 START 触发并汇入 aggregator 后到 END。",
       "中间与高层框架各有分工。Google ADK 用 LlmAgent（model=gemini-2.0-flash-exp、tools=[google_search]、instruction 要求用 Google 搜索回答）创建搜索增强 agent，并以 SequentialAgent、ParallelAgent 等内建模式把开发者从逐节点连线中解放出来；原书比喻 LangGraph 像设计机器人内部精细连线，ADK 像一条能管理机器人团队的装配线。CrewAI 则以 Agent 的 role、goal、backstory，Task 的描述与预期输出，以及 Crew 的 Process.sequential 或 hierarchical 构成「团队章程」，代码里 @crew 返回 Crew(agents=self.agents, tasks=self.tasks, process=Process.sequential, verbose=True)。原书点明：CrewAI 专注协作逻辑，不像 ADK 那样覆盖整个 agent 生命周期。",
       "其余框架按权衡铺开：AutoGen 对话驱动灵活但路径可预测性低、收敛依赖提示技巧；LlamaIndex 数据摄取检索强、控制流弱；Haystack 检索性能与可扩展性出色、动态行为僵硬；MetaGPT 靠 SOP 产出结构化代码但难通用；SuperAGI 生命周期与可观测性完备但开销大；Semantic Kernel 在 .NET/Python 企业代码集成好但概念负担重；Strands Agents 模型无关、原生 MCP、上手快，却要自建监控等基础设施。结论把选型收敛到三个问题：要简单序列、动态推理循环，还是被管理的专家团队？ essence 是在细粒度控制与高层开发效率之间取所需抽象层次。"
     ],
@@ -357,7 +357,7 @@ for step in plan:
       },
       {
         title: "搜索增强问答（Google ADK）",
-        detail: "用 LlmAgent 创建 question_answer_agent，model 为 gemini-2.0-flash-exp，instruction 为「Respond to the query using google search」，tools 传 google_search。收到问题后 agent 不靠既有知识硬答，而是按指令先用 Google Search 获取实时网页信息，再据此构造答案；这是 ADK 把工具与指令封装进 agent 的最小示例。"
+        detail: "用 LlmAgent 创建 question_answer_agent，model 为 gemini-2.0-flash-exp，instruction 为「Respond to the query using google search」（意为：使用 Google 搜索来回答该查询），tools 传 google_search。收到问题后 agent 不靠既有知识硬答，而是按指令先用 Google Search 获取实时网页信息，再据此构造答案；这是 ADK 把工具与指令封装进 agent 的最小示例。"
       },
       {
         title: "顺序协作的内容生产（CrewAI）",
@@ -523,13 +523,13 @@ def crew(self) -> Crew:
       },
       {
         heading: "结论与学习路径（Conclusion）",
-        body: "原书结论称，AgentSpace 提供了一个功能性框架，用于在组织既有数字基础设施内开发与部署 AI agent：其架构把自主推理、企业知识图谱映射等复杂后端流程连接到图形化的 agent 构建界面，用户通过集成数据服务与定义提示来配置定制的、具备上下文感知的自动化系统。这种方式抽象掉底层技术复杂度，让没有深厚编程专长的人也能构建专门的多智能体系统，目标是把自动化分析与操作能力直接嵌入工作流，提高流程效率与数据驱动决策。原书还给出动手路径：Google Cloud Skills Boost 上的「Build a Gen AI Agent with Agentspace」实验提供结构化环境来练习技能。整篇附录以图示为主、文字很短，但清楚地传达了「无代码、面向企业、以知识图谱与 A2A 为底座」的定位。"
+        body: "原书结论称，AgentSpace 提供了一个功能性框架，用于在组织既有数字基础设施内开发与部署 AI agent：其架构把自主推理、企业知识图谱映射等复杂后端流程连接到图形化的 agent 构建界面，用户通过集成数据服务与定义提示来配置定制的、具备上下文感知的自动化系统。这种方式抽象掉底层技术复杂度，让没有深厚编程专长的人也能构建专门的多智能体系统，目标是把自动化分析与操作能力直接嵌入工作流，提高流程效率与数据驱动决策。原书还给出动手路径：Google Cloud Skills Boost 上的「Build a Gen AI Agent with Agentspace」（意为：用 Agentspace 构建一个生成式 AI 智能体）实验提供结构化环境来练习技能。整篇附录以图示为主、文字很短，但清楚地传达了「无代码、面向企业、以知识图谱与 A2A 为底座」的定位。"
       }
     ],
     deepIdea: [
       "附录 D 的论证从一个前提出发：企业里的 AI 不应只是聊天窗口，而要嵌入现有数字基础设施。AgentSpace 因此提供跨文档、邮件与数据库的统一搜索，用 Gemini 理解并综合信息，并构建企业知识图谱来映射人员、文档、数据之间的关系。原书给出的 agent 能力样本很具体：研究一个主题、生成带引用的报告、甚至产出音频摘要；这要求 agent 能推理、规划并执行多步动作，而非一次问答。平台用 Agent Designer 这一无代码界面承接构建工作，用 A2A 开放协议让不同 agent 通信协作，用基于角色的访问控制与数据加密守住企业安全边界。",
       "构建流程在原书中是一条图示链：Google Cloud Console 里选择 AI Applications 进入 AgentSpace，把 agent 连到 Calendar、Google Mail、Workaday、Jira、Outlook、Service Now 等服务，再从 Google 的预置提示库中挑选或自行编写提示，最后配置数据存储、Google Knowledge Graph 或私有知识图谱、Web 界面与 Analytics，并在聊天界面发起对话。原书强调，这套图形化配置把自主推理与知识图谱映射等复杂后端流程封装起来，用户只需定义数据来源与操作参数，就得到定制的、上下文感知的自动化系统。",
-      "边界也很清楚：原书坦言这是一篇很短的、以 Figure 1 至 Figure 6 为主的附录，没有给出可执行代码；它展示的是产品能力而非内部实现。它抽象掉技术复杂度换取易用性，代价是用户无法像用 LangGraph 那样逐节点控制逻辑，也不提供底层模型的细节调节。结论把价值落回业务：把自动化分析与操作能力直接嵌入工作流、提高流程效率与数据驱动决策；想动手的读者可去 Google Cloud Skills Boost 上的「Build a Gen AI Agent with Agentspace」实验。原书把安全性作为基础组件而非附加项，这一点在企业语境下尤其关键。"
+      "边界也很清楚：原书坦言这是一篇很短的、以 Figure 1 至 Figure 6 为主的附录，没有给出可执行代码；它展示的是产品能力而非内部实现。它抽象掉技术复杂度换取易用性，代价是用户无法像用 LangGraph 那样逐节点控制逻辑，也不提供底层模型的细节调节。结论把价值落回业务：把自动化分析与操作能力直接嵌入工作流、提高流程效率与数据驱动决策；想动手的读者可去 Google Cloud Skills Boost 上的「Build a Gen AI Agent with Agentspace」（意为：用 Agentspace 构建一个生成式 AI 智能体）实验。原书把安全性作为基础组件而非附加项，这一点在企业语境下尤其关键。"
     ],
     useCases: [
       {
@@ -644,15 +644,15 @@ collaboration: Agent2Agent (A2A) Protocol`,
       },
       {
         heading: "Gemini CLI",
-        body: "Google 的 Gemini CLI 是开源、强调能力与可达性的通用 agent，以 Gemini 2.5 Pro、超大上下文窗口与多模态（图像加文本）见长，开源、免费额度与 Reason and Act 循环使其成为透明可控的全能选手，尤其适合 Google Cloud 生态。原书用例包括：用 gemini describe component.png 读设计截图后要求「Write the HTML and CSS code to build a React component that looks exactly like this. Make sure it's responsive」；用内建 Google Cloud 集成找出生产项目中版本低于 1.28 的 GKE 集群并生成逐个升级的 gcloud 命令；通过自定义工具 get-employee-details --id=E90210 拉取新员工姓名与团队后填充 welcome_template.md；把 Java 代码库中的 org.apache.log4j 导入与 Logger 调用改成 org.slf4j.Logger 与 LoggerFactory 的结构化键值格式。内建工具涵盖文件读写、shell、联网抓取与搜索、多文件读取与记忆工具，并以沙箱隔离与 MCP 服务器作安全基础。"
+        body: "Google 的 Gemini CLI 是开源、强调能力与可达性的通用 agent，以 Gemini 2.5 Pro、超大上下文窗口与多模态（图像加文本）见长，开源、免费额度与 Reason and Act 循环使其成为透明可控的全能选手，尤其适合 Google Cloud 生态。原书用例包括：用 gemini describe component.png 读设计截图后要求「Write the HTML and CSS code to build a React component that looks exactly like this. Make sure it's responsive」（意为：编写 HTML 和 CSS 代码，构建一个看起来与这张图完全一样的 React 组件，并确保它是响应式的）；用内建 Google Cloud 集成找出生产项目中版本低于 1.28 的 GKE 集群并生成逐个升级的 gcloud 命令；通过自定义工具 get-employee-details --id=E90210 拉取新员工姓名与团队后填充 welcome_template.md；把 Java 代码库中的 org.apache.log4j 导入与 Logger 调用改成 org.slf4j.Logger 与 LoggerFactory 的结构化键值格式。内建工具涵盖文件读写、shell、联网抓取与搜索、多文件读取与记忆工具，并以沙箱隔离与 MCP 服务器作安全基础。"
       },
       {
         heading: "Aider",
-        body: "Aider 是开源的 AI 编程助手，像真正的结对程序员一样直接修改文件并把变更提交到 Git。其定义性特征是直接性：应用编辑、运行测试验证、自动提交每一次成功变更；模型无关让用户完全掌控成本与能力，git 中心的工作流适合重视效率、控制与可审计轨迹的开发者。原书给出三个用例：TDD 场景先说「Create a failing test for a function that calculates the factorial of a number.」，测试失败后再说「Now, write the code to make the test pass.」，Aider 实现函数并复跑测试确认；精确修 bug 时给出 billing.py 中 calculate_total 在闰年失败的问题，要求加入上下文、修复并对现有测试套件验证；依赖更新时让它遍历 Python 文件把 requests 的导入与弃用调用改到最新版并更新 requirements.txt。"
+        body: "Aider 是开源的 AI 编程助手，像真正的结对程序员一样直接修改文件并把变更提交到 Git。其定义性特征是直接性：应用编辑、运行测试验证、自动提交每一次成功变更；模型无关让用户完全掌控成本与能力，git 中心的工作流适合重视效率、控制与可审计轨迹的开发者。原书给出三个用例：TDD 场景先说「Create a failing test for a function that calculates the factorial of a number.」（意为：为一个计算数字阶乘的函数编写一个失败的测试。），测试失败后再说「Now, write the code to make the test pass.」（意为：现在编写代码让测试通过。），Aider 实现函数并复跑测试确认；精确修 bug 时给出 billing.py 中 calculate_total 在闰年失败的问题，要求加入上下文、修复并对现有测试套件验证；依赖更新时让它遍历 Python 文件把 requests 的导入与弃用调用改到最新版并更新 requirements.txt。"
       },
       {
         heading: "GitHub Copilot CLI 与 Terminal-Bench",
-        body: "GitHub Copilot CLI 把 AI 结对程序员延伸到终端，主要优势是与 GitHub 生态原生深度集成，能理解项目在 GitHub 中的上下文：可被指派一个 issue、完成修复并提交 PR 供人工审阅。原书用例包括自动解决「Issue #123: Fix off-by-one error in pagination」——检查出新分支、写代码、提交引用该 issue 的 PR；仓库级问答，如新成员问数据库连接逻辑在哪、需要哪些环境变量，Copilot 基于全仓上下文给出带文件路径的精确回答；以及 shell 命令助手，输入 gh? find all files larger than 50MB, compress them, and place them in an archive folder，生成确切命令。Terminal-Bench 则是评估 CLI agent 的新框架：终端因文本化、沙箱化被视为理想环境；首发 Terminal-Bench-Core-v0 含 80 个手工整理任务，覆盖科学工作流与数据分析；精简 agent Terminus 作为标准化 testbed，框架支持容器化接入与未来大规模并行评估。"
+        body: "GitHub Copilot CLI 把 AI 结对程序员延伸到终端，主要优势是与 GitHub 生态原生深度集成，能理解项目在 GitHub 中的上下文：可被指派一个 issue、完成修复并提交 PR 供人工审阅。原书用例包括自动解决「Issue #123: Fix off-by-one error in pagination」（意为：问题 #123：修复分页中的差一错误）——检查出新分支、写代码、提交引用该 issue 的 PR；仓库级问答，如新成员问数据库连接逻辑在哪、需要哪些环境变量，Copilot 基于全仓上下文给出带文件路径的精确回答；以及 shell 命令助手，输入 gh? find all files larger than 50MB, compress them, and place them in an archive folder（意为：找出所有大于 50MB 的文件，压缩后放进一个归档文件夹），生成确切命令。Terminal-Bench 则是评估 CLI agent 的新框架：终端因文本化、沙箱化被视为理想环境；首发 Terminal-Bench-Core-v0 含 80 个手工整理任务，覆盖科学工作流与数据分析；精简 agent Terminus 作为标准化 testbed，框架支持容器化接入与未来大规模并行评估。"
       },
       {
         heading: "结论（Conclusion）",
@@ -667,23 +667,23 @@ collaboration: Agent2Agent (A2A) Protocol`,
     useCases: [
       {
         title: "大规模认证重构（Claude CLI）",
-        detail: "指令为「Our current user authentication relies on session cookies. Refactor the entire codebase to use stateless JWTs, updating the login/logout endpoints, middleware, and frontend token handling.」。输入是一句高层重构目标，输出是跨多个文件的协调修改；Claude CLI 会先读相关文件并建立架构心智模型，再解释计划并执行，适合有广泛架构影响的任务。"
+        detail: "指令为「Our current user authentication relies on session cookies. Refactor the entire codebase to use stateless JWTs, updating the login/logout endpoints, middleware, and frontend token handling.」（意为：我们当前的用户认证依赖会话 cookie。请重构整个代码库以使用无状态 JWT，同时更新登录/登出端点、中间件和前端的令牌处理。）。输入是一句高层重构目标，输出是跨多个文件的协调修改；Claude CLI 会先读相关文件并建立架构心智模型，再解释计划并执行，适合有广泛架构影响的任务。"
       },
       {
         title: "多模态复刻界面（Gemini CLI）",
-        detail: "先用 gemini describe component.png 读设计文件中的组件截图，再提示「Write the HTML and CSS code to build a React component that looks exactly like this. Make sure it's responsive」。输入是图像加文本，输出是响应式 React 组件代码；原书以此展示 Gemini 的多模态与 Reason and Act 能力。"
+        detail: "先用 gemini describe component.png 读设计文件中的组件截图，再提示「Write the HTML and CSS code to build a React component that looks exactly like this. Make sure it's responsive」（意为：编写 HTML 和 CSS 代码，构建一个看起来与这张图完全一样的 React 组件，并确保它是响应式的）。输入是图像加文本，输出是响应式 React 组件代码；原书以此展示 Gemini 的多模态与 Reason and Act 能力。"
       },
       {
         title: "TDD 流程（Aider）",
-        detail: "先让 Aider「Create a failing test for a function that calculates the factorial of a number.」，测试失败后提示「Now, write the code to make the test pass.」，它实现函数并复跑测试确认。输入是两句自然语言，输出是测试与实现代码及验证结果；每次成功变更会被自动提交到 Git，形成可审计轨迹。"
+        detail: "先让 Aider「Create a failing test for a function that calculates the factorial of a number.」（意为：为一个计算数字阶乘的函数编写一个失败的测试。），测试失败后提示「Now, write the code to make the test pass.」（意为：现在编写代码让测试通过。），它实现函数并复跑测试确认。输入是两句自然语言，输出是测试与实现代码及验证结果；每次成功变更会被自动提交到 Git，形成可审计轨迹。"
       },
       {
         title: "Issue 自动修复（GitHub Copilot CLI）",
-        detail: "把「Issue #123: Fix off-by-one error in pagination」指派给 Copilot agent，它检出新分支、写代码、提交引用该 issue 的 PR，全程无需人工介入。另可询问数据库连接逻辑定义位置与所需环境变量，Copilot 基于全仓上下文给出带文件路径的回答。"
+        detail: "把「Issue #123: Fix off-by-one error in pagination」（意为：问题 #123：修复分页中的差一错误）指派给 Copilot agent，它检出新分支、写代码、提交引用该 issue 的 PR，全程无需人工介入。另可询问数据库连接逻辑定义位置与所需环境变量，Copilot 基于全仓上下文给出带文件路径的回答。"
       },
       {
         title: "企业工具经 MCP 集成（Gemini CLI）",
-        detail: "开发者提供名为 get-employee-details 的自定义工具连接内部 HR API，提示为「Draft a welcome document for our new hire. First, use the get-employee-details --id=E90210 tool to fetch their name and team, and then populate the welcome_template.md」。输入是员工 ID 与模板，输出是填好的欢迎文档，展示 MCP 桥接私有系统的用法。"
+        detail: "开发者提供名为 get-employee-details 的自定义工具连接内部 HR API，提示为「Draft a welcome document for our new hire. First, use the get-employee-details --id=E90210 tool to fetch their name and team, and then populate the welcome_template.md」（意为：为我们的新员工起草一份欢迎文档。首先使用 get-employee-details --id=E90210 工具获取其姓名和团队，然后填入 welcome_template.md）。输入是员工 ID 与模板，输出是填好的欢迎文档，展示 MCP 桥接私有系统的用法。"
       }
     ],
     tradeoffs: [
@@ -785,23 +785,23 @@ collaboration: Agent2Agent (A2A) Protocol`,
     sections: [
       {
         heading: "导论：为什么窥探推理引擎（Introduction）",
-        body: "附录 F 从一个前提出发：智能体的认知核心是 LLM，它不只是文本生成器，而是决定 agent 如何决策、制定计划并与环境互动的基础推理引擎，因此理解其内部推理机制已从学术兴趣变成构建稳健 agent 的现实需要。作者的做法是向当时多个领先模型——Gemini、ChatGPT、Grok、Kimi、Claude、DeepSeek——提出同一个元问题：「I understand you can reason, can you explain to me how you reason? Explain me step by step」，让它们自述逐步推理过程，以 illuminate 未来智能 agent 系统的逻辑能力与局限。原书 PDF 抽取中，ChatGPT 所在的若干页标记为 [EXTRACT_ERROR: 'bbox']，正文缺失；本附录的深化内容据其余模型与原书结论概括，不虚构缺失部分。"
+        body: "附录 F 从一个前提出发：智能体的认知核心是 LLM，它不只是文本生成器，而是决定 agent 如何决策、制定计划并与环境互动的基础推理引擎，因此理解其内部推理机制已从学术兴趣变成构建稳健 agent 的现实需要。作者的做法是向当时多个领先模型——Gemini、ChatGPT、Grok、Kimi、Claude、DeepSeek——提出同一个元问题：「I understand you can reason, can you explain to me how you reason? Explain me step by step」（意为：我知道你能推理，你能向我解释你是如何推理的吗？请一步步说明），让它们自述逐步推理过程，以 illuminate 未来智能 agent 系统的逻辑能力与局限。原书 PDF 抽取中，ChatGPT 所在的若干页标记为 [EXTRACT_ERROR: 'bbox']，正文缺失；本附录的深化内容据其余模型与原书结论概括，不虚构缺失部分。"
       },
       {
         heading: "Gemini 的自述（Gemini）",
-        body: "Gemini 先说明自己如何组织解释：给出直接答案，再拆成逻辑步骤，第一步定义关键推理过程，随后逐步展开。它把核心步骤概括为：Step 1 解构提示，即分析用户请求；Step 2 信息检索，强调这是模式识别（pattern recognition）而非简单数据库查找；Step 3 综合（synthesis）与 LLM 自身机制；Step 4 响应生成，包括格式、语气与对指令的遵循；最后用总结强化关键阶段。Gemini 在自述中不断「refining the explanation」，反复确认结构是否清晰简洁、是否能促成易懂的说明，并在结尾邀请用户给出一个真实问题，以便现场展示这套逐步推理。这个自述的重点不在某个具体答案，而在把「解析—检索—综合—生成」描绘成可复用、可被外化的流程。"
+        body: "Gemini 先说明自己如何组织解释：给出直接答案，再拆成逻辑步骤，第一步定义关键推理过程，随后逐步展开。它把核心步骤概括为：Step 1 解构提示，即分析用户请求；Step 2 信息检索，强调这是模式识别（pattern recognition）而非简单数据库查找；Step 3 综合（synthesis）与 LLM 自身机制；Step 4 响应生成，包括格式、语气与对指令的遵循；最后用总结强化关键阶段。Gemini 在自述中不断「refining the explanation」（意为：不断精炼解释），反复确认结构是否清晰简洁、是否能促成易懂的说明，并在结尾邀请用户给出一个真实问题，以便现场展示这套逐步推理。这个自述的重点不在某个具体答案，而在把「解析—检索—综合—生成」描绘成可复用、可被外化的流程。"
       },
       {
         heading: "Grok 的六步框架（Grok）",
-        body: "Grok 3 声明其推理「inspired by human cognition」但受 LLM 架构约束，并给出六步。第一步理解查询：用 NLP 把输入切成 token、映射到语义，识别关键词与显式指令（如 explain step by step、be concise），判断问题类型；本例被识别为对自身推理的 meta-explanation。第二步情境分析与知识检索：从训练数据中的模式与信息储备出发，必要时调用网页搜索或 X posts，用 attention 机制优先相关概念。第三步形成心智模型：这是组织问题空间的策略框架而非字面模型，把理解、检索、评估、综合映射成线性流程。第四步评估选项与假设：以概率方式权衡不同回答结构，选择最符合清晰、准确与指令要求的方案。第五步构建响应，第六步复核与精炼，模拟人类自我编辑。它归纳出逻辑结构、概率评估、情境敏感、迭代精炼四项特征，也承认受训练数据与架构限制、不独立生成新知识。"
+        body: "Grok 3 声明其推理「inspired by human cognition」（意为：受人类认知启发）但受 LLM 架构约束，并给出六步。第一步理解查询：用 NLP 把输入切成 token、映射到语义，识别关键词与显式指令（如 explain step by step、be concise），判断问题类型；本例被识别为对自身推理的 meta-explanation。第二步情境分析与知识检索：从训练数据中的模式与信息储备出发，必要时调用网页搜索或 X posts，用 attention 机制优先相关概念。第三步形成心智模型：这是组织问题空间的策略框架而非字面模型，把理解、检索、评估、综合映射成线性流程。第四步评估选项与假设：以概率方式权衡不同回答结构，选择最符合清晰、准确与指令要求的方案。第五步构建响应，第六步复核与精炼，模拟人类自我编辑。它归纳出逻辑结构、概率评估、情境敏感、迭代精炼四项特征，也承认受训练数据与架构限制、不独立生成新知识。"
       },
       {
         heading: "Kimi 的分阶段演示（Kimi）",
-        body: "Kimi 用一个微型问题「Which is larger: 3^4 or 4^3?」逐阶段标注内部动作。Phase 0 输入预处理：切分 token、做句法解析识别为 COMPARATIVE_QUERY（含两个数值指数项）、把 larger 映射为比较关系。Phase 1 问题识别与策略选择：候选策略有 A 直接求值、B 对数比较（4·ln3 对 3·ln4）、C 模式启发式；因数字很小，选 A 最省。Phase 2 知识检索：3²=9、4²=16 属于记忆，3³=27、4³=64 属于检索，再算 3^4=3³×3=81。Phase 3 执行与验证：81>64，并用模 5 校验（81 mod 5=1，64 mod 5=4）确认无矛盾。Phase 4 组织回答：重述问题、展示计算值、给出结论。Phase 5 元认知反思：置信度 0.99，并指出若指数很大就改用对数。Kimi 总结这条「解析—策略—检索—执行—验证—解释」管道在从微小算术到多步问题的每个尺度上重复。"
+        body: "Kimi 用一个微型问题「Which is larger: 3^4 or 4^3?」（意为：3^4 和 4^3 哪个更大？）逐阶段标注内部动作。Phase 0 输入预处理：切分 token、做句法解析识别为 COMPARATIVE_QUERY（含两个数值指数项）、把 larger 映射为比较关系。Phase 1 问题识别与策略选择：候选策略有 A 直接求值、B 对数比较（4·ln3 对 3·ln4）、C 模式启发式；因数字很小，选 A 最省。Phase 2 知识检索：3²=9、4²=16 属于记忆，3³=27、4³=64 属于检索，再算 3^4=3³×3=81。Phase 3 执行与验证：81>64，并用模 5 校验（81 mod 5=1，64 mod 5=4）确认无矛盾。Phase 4 组织回答：重述问题、展示计算值、给出结论。Phase 5 元认知反思：置信度 0.99，并指出若指数很大就改用对数。Kimi 总结这条「解析—策略—检索—执行—验证—解释」管道在从微小算术到多步问题的每个尺度上重复。"
       },
       {
         heading: "Claude 与 DeepSeek 的自述（Claude / DeepSeek）",
-        body: "Claude 先声明自己「don't have complete insight into my own mechanisms」，随后列出：模式识别与情境构建（判断问题类型并估计读者已知程度）、信息检索与组装（像记忆被想起，而非搜索数据库）、结构规划（是否举例、按何顺序）、迭代精炼（边生成边评估，必要时「backtrack」重写）、约束检查（准确、有用、清晰、安全）以及类比思维；它说许多过程像直觉一样自然发生，尽管底层有复杂计算。DeepSeek 则明确否认意识、直觉与生活经验，称推理是「structured computation, not conscious thought」。它给出七步：接收解析输入、情境化并检索（万亿词与代码的训练数据）、识别核心概念与结构、构建 CoT 序列、用 transformer 的 attention 为下一个 token 计算概率并生成（强调这不是符号逻辑演绎）、逐词迭代重估、应用 RLHF 训练框架（helpful & honest、clear & instructive、safe，并过滤无意义输出）。它总结自己是在追随训练数据中铺好的推理脚印，而非开创新的抽象思想路径。"
+        body: "Claude 先声明自己「don't have complete insight into my own mechanisms」（意为：对自己的内部机制没有完整的洞察），随后列出：模式识别与情境构建（判断问题类型并估计读者已知程度）、信息检索与组装（像记忆被想起，而非搜索数据库）、结构规划（是否举例、按何顺序）、迭代精炼（边生成边评估，必要时「backtrack」重写）、约束检查（准确、有用、清晰、安全）以及类比思维；它说许多过程像直觉一样自然发生，尽管底层有复杂计算。DeepSeek 则明确否认意识、直觉与生活经验，称推理是「structured computation, not conscious thought」（意为：结构化计算，而非有意识的思想）。它给出七步：接收解析输入、情境化并检索（万亿词与代码的训练数据）、识别核心概念与结构、构建 CoT 序列、用 transformer 的 attention 为下一个 token 计算概率并生成（强调这不是符号逻辑演绎）、逐词迭代重估、应用 RLHF 训练框架（helpful & honest、clear & instructive、safe，并过滤无意义输出）。它总结自己是在追随训练数据中铺好的推理脚印，而非开创新的抽象思想路径。"
       },
       {
         heading: "结论：共同的多阶段框架与 agent 意义（Conclusion）",
@@ -809,7 +809,7 @@ collaboration: Agent2Agent (A2A) Protocol`,
       }
     ],
     deepIdea: [
-      "附录 F 的方法很独特：它不做实验测量，而是向 Gemini、ChatGPT、Grok、Kimi、Claude、DeepSeek 提出同一个问题——「I understand you can reason, can you explain to me how you reason? Explain me step by step」——让模型自述推理过程。原书认为这已不是学术练习，而是构建稳健 agent 的现实需要，因为 LLM 是 agent 的决策与规划核心。各回答虽措辞不同，但都收敛到类似阶段：解析请求、检索相关知识、综合、生成并复核。原书特别指出检索靠的是 pattern recognition 而非 simple database lookup，多阶段结构正是 agent 把高层目标拆成可执行动作的基础。需说明的是，原书 PDF 中 ChatGPT 所在页被标记为 [EXTRACT_ERROR: 'bbox']、内容缺失，本深化据其余模型与结论概括。",
+      "附录 F 的方法很独特：它不做实验测量，而是向 Gemini、ChatGPT、Grok、Kimi、Claude、DeepSeek 提出同一个问题——「I understand you can reason, can you explain to me how you reason? Explain me step by step」（意为：我知道你能推理，你能向我解释你是如何推理的吗？请一步步说明）——让模型自述推理过程。原书认为这已不是学术练习，而是构建稳健 agent 的现实需要，因为 LLM 是 agent 的决策与规划核心。各回答虽措辞不同，但都收敛到类似阶段：解析请求、检索相关知识、综合、生成并复核。原书特别指出检索靠的是 pattern recognition 而非 simple database lookup，多阶段结构正是 agent 把高层目标拆成可执行动作的基础。需说明的是，原书 PDF 中 ChatGPT 所在页被标记为 [EXTRACT_ERROR: 'bbox']、内容缺失，本深化据其余模型与结论概括。",
       "机制细节在各模型的自述里非常具体。Gemini 列出解构提示、信息检索、综合、响应生成四步并反复 refining the explanation；Grok 3 给出六步，用 NLP 把查询切成 token、映射到语义，用 attention 优先相关概念，以概率方式评估多个回答结构，再构建与复核，并承认不独立生成新知识；Kimi 用 3^4 与 4^3 演示六阶段：识别为 COMPARATIVE_QUERY、在直接求值/对数比较/启发式中选择直接求值、检索 3³=27 与 4³=64、算出 3^4=81、用模 5 校验、给出置信度 0.99，并指出大指数时改换对数；Claude 强调类比思维与「backtrack」式精炼；DeepSeek 列出七步，点明 transformer 的 attention 为下一个 token 算概率、这不是符号逻辑演绎，并用 RLHF 的 helpful & honest、clear & instructive、safe 约束输出。",
       "原书同时保留了边界条件。Claude 明说自己没有对自己机制的完整洞察，DeepSeek 强调那是 simulation 而非理解、是在追随训练数据中的推理脚印；Grok 承认受训练数据与架构限制，难以覆盖人类推理中情感或直觉的细微处。这些自述因此应被读作模型对自身过程的叙述，而非对内部机制的权威证明。结论把所有共性收束为：解构—检索—综合—CoT—生成—复核的多阶段框架，使 LLM 成为 agent 的中央规划器；而提升这种模拟推理的可靠性，被原书称为发展更强、更可信 agent 的首要任务。"
     ],
@@ -820,7 +820,7 @@ collaboration: Agent2Agent (A2A) Protocol`,
       },
       {
         title: "Kimi 的数值比较演示",
-        detail: "问题为「Which is larger: 3^4 or 4^3?」。Kimi 先识别为 COMPARATIVE_QUERY，在三种策略中选择直接求值，检索 3³=27、4³=64，算出 3^4=81，比较 81>64，再用 81 mod 5=1 与 64 mod 5=4 做一致性检查，输出 3^4 更大且置信度 0.99。输入是简单算术比较，输出是带完整阶段标注的结论。"
+        detail: "问题为「Which is larger: 3^4 or 4^3?」（意为：3^4 和 4^3 哪个更大？）。Kimi 先识别为 COMPARATIVE_QUERY，在三种策略中选择直接求值，检索 3³=27、4³=64，算出 3^4=81，比较 81>64，再用 81 mod 5=1 与 64 mod 5=4 做一致性检查，输出 3^4 更大且置信度 0.99。输入是简单算术比较，输出是带完整阶段标注的结论。"
       },
       {
         title: "Grok 的查询类型识别",
@@ -828,7 +828,7 @@ collaboration: Agent2Agent (A2A) Protocol`,
       },
       {
         title: "DeepSeek 的生成与约束应用",
-        detail: "DeepSeek 把「how do you reason?」拆成关键词 reason、explain、step by step，明确意图是解释内部过程；检索 chain-of-thought 等相关技术，规划澄清非人类推理、基础机制、逐步过程、局限四段结构，再用 transformer 逐 token 预测生成，并应用 RLHF 的 helpful、clear、safe 框架与过滤机制。输入是元问题，输出是带自我限定的结构化说明。"
+        detail: "DeepSeek 把「how do you reason?」（意为：你是如何推理的？）拆成关键词 reason、explain、step by step，明确意图是解释内部过程；检索 chain-of-thought 等相关技术，规划澄清非人类推理、基础机制、逐步过程、局限四段结构，再用 transformer 逐 token 预测生成，并应用 RLHF 的 helpful、clear、safe 框架与过滤机制。输入是元问题，输出是带自我限定的结构化说明。"
       },
       {
         title: "Claude 的类比与约束检查",
@@ -885,7 +885,7 @@ PHASE 5 - METACOGNITIVE REFLECTION (internal)
     pitfalls: [
       "把模型自述当成内部机制的权威证据：原书中 Claude 明言没有完整机制洞察，DeepSeek 强调只是模拟推理、追随训练数据中的脚印。",
       "把信息检索误解为数据库查找：原书反复强调各模型靠模式识别与 attention 优先相关概念，而非从数据库精确取记录。",
-      "把概率生成当成符号逻辑演绎：DeepSeek 明确说选词基于训练模式下的高概率序列，「不是 symbolic logical deduction」，因此输出看似有理并不等于严格推导。",
+      "把概率生成当成符号逻辑演绎：DeepSeek 明确说选词基于训练模式下的高概率序列，「不是 symbolic logical deduction」（意为：并非符号逻辑演绎），因此输出看似有理并不等于严格推导。",
       "忽视智识边界：Grok 承认受训练数据与架构限制，难以覆盖人类推理的情感或直觉细微处；原书结论也把可靠性提升列为首要任务。",
       "虚构 PDF 抽取缺失的内容：原书 ChatGPT 所在页标记 [EXTRACT_ERROR: 'bbox']，只能标注缺口并据其余内容概括，不能补写不存在的原文。"
     ],
@@ -934,7 +934,7 @@ PHASE 5 - METACOGNITIVE REFLECTION (internal)
       },
       {
         heading: "智能体作为团队成员（Agents as Team Members）",
-        body: "原书指出，第一波关注原始代码生成，即适合构思的 vibe code；产业界正转向面向生产工作的更深整合范式：最有效的团队不只是把任务委派给 agent，而是用一组专门的 coding agent 来增强自身。这些 agent 像不知疲倦的专门成员，放大人类创造力并提升团队的可扩展性与速度。原书引用行业数据佐证：2025 年初 Alphabet CEO Sundar Pichai 说谷歌「over 30% of new code is now assisted or generated by our Gemini models, fundamentally changing our development velocity」，微软也作出类似表态。作者据此判断，真正的前沿不是取代开发者，而是赋能：人类把握架构愿景与创造性问题解决，agent 承担测试、文档、评审等专门且可扩展的任务。"
+        body: "原书指出，第一波关注原始代码生成，即适合构思的 vibe code；产业界正转向面向生产工作的更深整合范式：最有效的团队不只是把任务委派给 agent，而是用一组专门的 coding agent 来增强自身。这些 agent 像不知疲倦的专门成员，放大人类创造力并提升团队的可扩展性与速度。原书引用行业数据佐证：2025 年初 Alphabet CEO Sundar Pichai 说谷歌「over 30% of new code is now assisted or generated by our Gemini models, fundamentally changing our development velocity」（意为：现在超过 30% 的新代码由我们的 Gemini 模型辅助或生成，从根本上改变了我们的开发速度），微软也作出类似表态。作者据此判断，真正的前沿不是取代开发者，而是赋能：人类把握架构愿景与创造性问题解决，agent 承担测试、文档、评审等专门且可扩展的任务。"
       },
       {
         heading: "三项基础原则（Three Foundational Principles）",
@@ -962,30 +962,30 @@ PHASE 5 - METACOGNITIVE REFLECTION (internal)
       },
       {
         heading: "模式组合、未来与最终思考（Combining Patterns / Looking to the Future / Final Thoughts）",
-        body: "原书用自主研究助理说明组合：对「Analyze the impact of quantum computing on the cybersecurity landscape」，Planner 用 Planning 拆成识别量子计算基础概念、研究常用密码算法、找专家对量子威胁的分析、综合成结构化报告；每步用 Google Search 或 vertex_ai_search，结构化数据可查 ArXiv 或财务 API；Researcher 收集摘要与链接，Writer 据计划写草稿，Critic 检查逻辑不一致、事实错误与不清晰处，Writer 用 Self-Correction 修订；Memory Management 全程维护计划、资料、草稿与反馈。这里至少交织五种模式。未来趋势包括更强自主与推理（处理歧义、抽象与因果推理、常识，融合 neuro-symbolic 方法），从 human-in-the-loop 转向 human-on-the-loop，agent 市场与平台兴起，MCP 与 A2A 成为标准，Awesome Agents 仓库是代表资源；挑战是安全、对齐与鲁棒性，需要新的 safety patterns。最终思考把模式比作调色板与笔触：真正的技艺在于理解模式间的互动，让规划、工具使用、反思与协作和谐共处。"
+        body: "原书用自主研究助理说明组合：对「Analyze the impact of quantum computing on the cybersecurity landscape」（意为：分析量子计算对网络安全格局的影响），Planner 用 Planning 拆成识别量子计算基础概念、研究常用密码算法、找专家对量子威胁的分析、综合成结构化报告；每步用 Google Search 或 vertex_ai_search，结构化数据可查 ArXiv 或财务 API；Researcher 收集摘要与链接，Writer 据计划写草稿，Critic 检查逻辑不一致、事实错误与不清晰处，Writer 用 Self-Correction 修订；Memory Management 全程维护计划、资料、草稿与反馈。这里至少交织五种模式。未来趋势包括更强自主与推理（处理歧义、抽象与因果推理、常识，融合 neuro-symbolic 方法），从 human-in-the-loop 转向 human-on-the-loop，agent 市场与平台兴起，MCP 与 A2A 成为标准，Awesome Agents 仓库是代表资源；挑战是安全、对齐与鲁棒性，需要新的 safety patterns。最终思考把模式比作调色板与笔触：真正的技艺在于理解模式间的互动，让规划、工具使用、反思与协作和谐共处。"
       }
     ],
     deepIdea: [
-      "附录 G 把 vibe coding 定位为起点而非终点：它用 LLM 生成初稿、勾勒逻辑、搭原型，解决「blank page」问题，在探索陌生 API 与新架构时尤其有效，生成的码是供批判与重构的创意催化剂；但稳健、可扩展、可维护的软件需要更结构化的方法。原书用产业数据说明转向：2025 年初 Sundar Pichai 称谷歌 over 30% of new code is now assisted or generated by our Gemini models，微软也作出类似表态。真正的 frontier 不是替代开发者，而是增强他们——人类做创意lead与架构师，agent 做力量倍增器，承担测试、文档、评审等专门任务。三原则随之展开：人始终在环编排、上下文质量决定一切且要人工策展、agent 必须直连 Gemini 2.5 PRO 与 Claude Opus 4 等前沿模型以免上下文被中间平台截断。",
+      "附录 G 把 vibe coding 定位为起点而非终点：它用 LLM 生成初稿、勾勒逻辑、搭原型，解决「blank page」问题，在探索陌生 API 与新架构时尤其有效，生成的码是供批判与重构的创意催化剂；但稳健、可扩展、可维护的软件需要更结构化的方法。原书用产业数据说明转向：2025 年初 Sundar Pichai 称谷歌 over 30% of new code is now assisted or generated by our Gemini models（意为：超过 30% 的新代码现在由我们的 Gemini 模型辅助或生成），微软也作出类似表态。真正的 frontier 不是替代开发者，而是增强他们——人类做创意lead与架构师，agent 做力量倍增器，承担测试、文档、评审等专门任务。三原则随之展开：人始终在环编排、上下文质量决定一切且要人工策展、agent 必须直连 Gemini 2.5 PRO 与 Claude Opus 4 等前沿模型以免上下文被中间平台截断。",
       "框架把 agent 做成由角色 prompt 激活的概念人格，而非独立应用。人类 Orchestrator 定义任务、准备上下文、验证全部工作；Context Staging Area 是临时目录 task-context/，放目标 markdown、代码与文档，保证简报完整。五个专家各有边界：Scaffolder 依 01_BRIEF.md 与 02_CODE/ 实现特性，Test Engineer 用 pytest 等框架覆盖边界，Documenter 产出含请求/响应示例的 markdown，Optimizer 提性能与可读性改动，Process Agent 先 critique 再 reflection——排出优先级、丢弃低影响建议、给人类可执行的摘要。落地清单包括：为 Gemini 2.5 Pro 与 Claude 4 Opus 双供应商备 key、用 context.toml 明确编译进 payload 的内容、把 /prompts 中的 reviewer.md 等当代码版本化、用 pre-commit hook 触发 Reviewer。",
       "全篇的边界在于「人是最终质量门」：agent 输出永远是提案而非命令，Reviewer 的 Reflection 只是协作讨论的起点；输出不完美要靠迭代对话修正而非丢弃；架构所有权与简报质量始终由人负责。原书后半把 21 个模式归为四类，并用量子计算对网络安全影响的研究助理示例说明至少五种模式如何交织——Planning 拆问题、Tool Use 查 Google Search/ArXiv、Multi-Agent 让 Researcher 与 Writer 分工、Reflection 由 Critic 把关、Memory Management 保存全程状态。未来从 human-in-the-loop 走向 human-on-the-loop，MCP 与 A2A 成为生态标准，而安全、对齐与鲁棒性要求新的 safety patterns。结论把模式比作调色板：价值在组合与互动，而非掌握单一模式。"
     ],
     useCases: [
       {
         title: "Scaffolder 按简报实现特性",
-        detail: "调用 prompt 为「You are a senior software engineer. Based on the requirements in 01_BRIEF.md and the existing patterns in 02_CODE/, implement the feature...」。输入是 task-context/ 目录中的需求文档与现有代码，输出是遵循既有模式的新代码或样板；人类编排者负责准备简报并验证结果。"
+        detail: "调用 prompt 为「You are a senior software engineer. Based on the requirements in 01_BRIEF.md and the existing patterns in 02_CODE/, implement the feature...」（意为：你是一名高级软件工程师。请根据 01_BRIEF.md 中的需求和 02_CODE/ 中的现有模式实现该功能……）。输入是 task-context/ 目录中的需求文档与现有代码，输出是遵循既有模式的新代码或样板；人类编排者负责准备简报并验证结果。"
       },
       {
         title: "Test Engineer 补齐测试套件",
-        detail: "prompt 要求「For the code provided in 02_CODE/, write a full suite of unit tests using [Testing Framework, e.g., pytest]. Cover all edge cases and adhere to the project's testing philosophy.」。输入是代码与项目测试哲学，输出是覆盖边界情况的单元、集成乃至端到端测试，由人类判断是否接受。"
+        detail: "prompt 要求「For the code provided in 02_CODE/, write a full suite of unit tests using [Testing Framework, e.g., pytest]. Cover all edge cases and adhere to the project's testing philosophy.」（意为：针对 02_CODE/ 中提供的代码，使用［测试框架，例如 pytest］编写一套完整的单元测试，覆盖所有边界情况并遵循项目的测试理念。）。输入是代码与项目测试哲学，输出是覆盖边界情况的单元、集成乃至端到端测试，由人类判断是否接受。"
       },
       {
         title: "Process Agent 的评审两遍法",
-        detail: "prompt 要求先「perform a detailed critique of the changes」，再「reflect on your critique to provide a concise, prioritized summary of the most important feedback」。输入是暂存改动，输出先是类静态分析的 bug、风格与逻辑问题清单，再由反思丢掉低影响建议、给出可执行摘要，可直接接在 pre-commit hook 上。"
+        detail: "prompt 要求先「perform a detailed critique of the changes」（意为：对改动进行详细的评审），再「reflect on your critique to provide a concise, prioritized summary of the most important feedback」（意为：反思你的评审，给出一份简洁、按优先级排序的最重要反馈摘要）。输入是暂存改动，输出先是类静态分析的 bug、风格与逻辑问题清单，再由反思丢掉低影响建议、给出可执行摘要，可直接接在 pre-commit hook 上。"
       },
       {
         title: "量子计算研究助理的模式组合",
-        detail: "用户问「Analyze the impact of quantum computing on the cybersecurity landscape」。Planner 拆成识别基础概念、研究密码算法、找专家分析、综合报告四步；Tool Use 调 Google Search 或 vertex_ai_search；Researcher 收集资料交 Writer 起草；Critic 检查逻辑与事实问题，Writer 用 Self-Correction 修订；Memory Management 保存计划、资料、草稿与反馈。至少五种模式协同。"
+        detail: "用户问「Analyze the impact of quantum computing on the cybersecurity landscape」（意为：分析量子计算对网络安全格局的影响）。Planner 拆成识别基础概念、研究密码算法、找专家分析、综合报告四步；Tool Use 调 Google Search 或 vertex_ai_search；Researcher 收集资料交 Writer 起草；Critic 检查逻辑与事实问题，Writer 用 Self-Correction 修订；Memory Management 保存计划、资料、草稿与反馈。至少五种模式协同。"
       },
       {
         title: "版本化提示库与 Git 钩子",

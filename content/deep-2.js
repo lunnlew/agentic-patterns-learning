@@ -896,7 +896,7 @@ Object.assign(window.DEEP, {
       },
       {
         "heading": "核心概念：Embeddings、文本相似度与语义距离",
-        "body": "原书用一组具体坐标解释 Embeddings：它是文本（词、短语或整篇文档）的数值表示，形式为向量；意义相近的文本在向量空间里更靠近。在简化的二维图中，cat 可表示为 (2, 3)，kitten 紧邻在 (2.1, 3.1)，而 car 远在 (8, 1)；真实嵌入处于数百甚至数千维空间。文本相似度既可以是表面的词汇重叠（词汇相似度），也可以是更深的含义层面；「What is the capital of France?」与「Which city is the capital of France?」措辞不同却问同一件事，好的相似度模型会给高分。语义相似度更聚焦含义与语境，语义距离是它的倒数：相似度越高距离越小。原书举例，「a furry feline companion」与「a domestic cat」除冠词外没有共同词，但理解语义的模型仍能识别二者同义。"
+        "body": "原书用一组具体坐标解释 Embeddings：它是文本（词、短语或整篇文档）的数值表示，形式为向量；意义相近的文本在向量空间里更靠近。在简化的二维图中，cat 可表示为 (2, 3)，kitten 紧邻在 (2.1, 3.1)，而 car 远在 (8, 1)；真实嵌入处于数百甚至数千维空间。文本相似度既可以是表面的词汇重叠（词汇相似度），也可以是更深的含义层面；「What is the capital of France?」（意为：法国的首都是哪里？）与「Which city is the capital of France?」（意为：哪座城市是法国的首都？）措辞不同却问同一件事，好的相似度模型会给高分。语义相似度更聚焦含义与语境，语义距离是它的倒数：相似度越高距离越小。原书举例，「a furry feline companion」与「a domestic cat」除冠词外没有共同词，但理解语义的模型仍能识别二者同义。"
       },
       {
         "heading": "文档分块与检索技术（Chunking / Retrieval）",
@@ -928,7 +928,7 @@ Object.assign(window.DEEP, {
       }
     ],
     "deepIdea": [
-      "原书用可核对的数字搭建论证。Embeddings 给二维坐标：cat 在 (2, 3)、kitten 在 (2.1, 3.1)、car 在 (8, 1)，真实向量数百到数千维；「What is the capital of France?」与「Which city is the capital of France?」措辞不同仍高度相似，「a furry feline companion」与「a domestic cat」则跨越零词汇重叠。分块例子是 50 页手册按 Troubleshooting 与 Installation Guide 切开。检索侧点名 BM25、混合搜索。",
+      "原书用可核对的数字搭建论证。Embeddings 给二维坐标：cat 在 (2, 3)、kitten 在 (2.1, 3.1)、car 在 (8, 1)，真实向量数百到数千维；「What is the capital of France?」（意为：法国的首都是哪里？）与「Which city is the capital of France?」（意为：哪座城市是法国的首都？）措辞不同仍高度相似，「a furry feline companion」与「a domestic cat」则跨越零词汇重叠。分块例子是 50 页手册按 Troubleshooting 与 Installation Guide 切开。检索侧点名 BM25、混合搜索。",
       "机制是离线到在线的流水线：预处理、切块、转嵌入、写入向量库；查询转成向量后用语义距离（或 BM25 与语义混合）在 HNSW 索引里找最近块，拼进提示送 LLM，并用引用标明来源。代码落到三处：ADK 的 google_search 作内置检索；VertexAiRagMemoryService 用 SIMILARITY_TOP_K = 5 与 VECTOR_DISTANCE_THRESHOLD = 0.7；LangChain + LangGraph 用 TextLoader、CharacterTextSplitter(500/50)、Weaviate.from_documents。",
       "边界条件原书列得相当完整。RAG 的答案质量高度依赖分块与检索：跨块信息收集不全会得到不完整答案，无关块会引入噪声，矛盾来源难以综合；知识库需预处理入专门数据库并定期核对，带来延迟、成本与 token 增长。GraphRAG 的代价是构建维护知识图谱的复杂度、成本与专业门槛，且不够灵活、延迟更高，效果完全依赖图谱质量。Agentic RAG 虽然能校验来源、消解冲突、分解问题与调用工具，但代理层本身会成为新错误源：无用循环、任务误解、错误丢弃相关信息，同时叠加复杂度、延迟与成本。结论是：RAG 把 LLM 从闭卷健谈者变成开卷推理工具，但「开卷」的质量取决于检索与验证的质量。"
     ],

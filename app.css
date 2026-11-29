@@ -406,6 +406,7 @@ progress::-moz-progress-bar {
 .deep-chapter-main h4 { font-size: var(--fs-md); font-weight: 600; margin: 0 0 var(--sp-3); }
 .deep-chapter-main p, .deep-argument-body p, .deep-case p, .deep-trade-body p, .deep-project p { font-size: var(--fs-md); line-height: 1.95; margin: 0 0 var(--sp-3); max-width: 34em; color: var(--text); text-wrap: pretty; overflow-wrap: break-word; }
 .deep-chapter-main p:last-child, .deep-argument-body p:last-child, .deep-case p:last-child, .deep-trade-body p:last-child, .deep-project p:last-child { margin-bottom: 0; }
+.quote-en { font-family: var(--font-mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1px 4px; }
 .deep-argument { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-4); margin-bottom: var(--sp-3); background: var(--bg); border-radius: var(--radius-sm); }
 .deep-argument-no { font-size: var(--fs-xs); color: var(--accent); font-weight: 600; padding-top: 4px; }
 .deep-argument p { font-size: var(--fs-sm); line-height: 1.85; margin: 0; max-width: 38em; }
