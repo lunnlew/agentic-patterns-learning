@@ -587,6 +587,40 @@
     return match ? { zh: match[1].trim(), en: match[2].trim() } : { zh: String(text || ''), en: '' };
   }
 
+  function proseParagraphs(text, target) {
+    const limit = target || 120;
+    const raw = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!raw) return [];
+    const sentences = raw.match(/[^。！？；]+[。！？；]*/g) || [raw];
+    const paragraphs = [];
+    let buffer = '';
+    const flush = () => {
+      const value = buffer.trim();
+      if (value) paragraphs.push(value);
+      buffer = '';
+    };
+    sentences.forEach(sentence => {
+      const piece = sentence.trim();
+      if (!piece) return;
+      if (piece.length > limit * 1.8) {
+        const clauses = piece.split(/(?<=[，,])/);
+        clauses.forEach(clause => {
+          if (clause && (buffer + clause).length > limit && buffer) flush();
+          buffer += clause;
+        });
+        return;
+      }
+      if ((buffer + piece).length > limit && buffer) flush();
+      buffer += piece;
+    });
+    flush();
+    return paragraphs;
+  }
+
+  function proseHtml(text, target) {
+    return proseParagraphs(text, target).map(p => `<p>${esc(p)}</p>`).join('');
+  }
+
   function deepAcc(index, label, body, anchor) {
     return `<section class="deep-item" id="deep-${esc(anchor)}">
       <header class="deep-item-head"><span class="deep-item-no">${String(index).padStart(2, '0')}</span><h3>${esc(label)}</h3></header>
@@ -614,15 +648,15 @@
       const h = splitHeading(s.heading);
       return `<article class="deep-chapter">
         <div class="deep-chapter-rail"><span class="deep-chapter-no">${String(i + 1).padStart(2, '0')}</span>${h.en ? `<span class="deep-chapter-en">${esc(h.en)}</span>` : ''}</div>
-        <div class="deep-chapter-main"><h4>${esc(h.zh)}</h4><p>${esc(s.body)}</p></div>
+        <div class="deep-chapter-main"><h4>${esc(h.zh)}</h4>${proseHtml(s.body, 110)}</div>
       </article>`;
     }).join('');
 
-    const ideas = (data.deepIdea || []).map((p, i) => `<article class="deep-argument"><span class="deep-argument-no">论点 ${String(i + 1).padStart(2, '0')}</span><p>${esc(p)}</p></article>`).join('');
+    const ideas = (data.deepIdea || []).map((p, i) => `<article class="deep-argument"><span class="deep-argument-no">论点 ${String(i + 1).padStart(2, '0')}</span><div class="deep-argument-body">${proseHtml(p, 130)}</div></article>`).join('');
 
-    const cases = '<div class="deep-case-grid">' + (data.useCases || []).map(c => `<article class="deep-case"><h4>${esc(c.title)}</h4><p>${esc(c.detail)}</p></article>`).join('') + '</div>';
+    const cases = '<div class="deep-case-grid">' + (data.useCases || []).map(c => `<article class="deep-case"><h4>${esc(c.title)}</h4>${proseHtml(c.detail, 110)}</article>`).join('') + '</div>';
 
-    const trades = '<div class="deep-trade-list">' + (data.tradeoffs || []).map(t => `<div class="deep-trade"><span class="deep-trade-label">${esc(t.aspect)}</span><p>${esc(t.detail)}</p></div>`).join('') + '</div>';
+    const trades = '<div class="deep-trade-list">' + (data.tradeoffs || []).map(t => `<div class="deep-trade"><span class="deep-trade-label">${esc(t.aspect)}</span><div class="deep-trade-body">${proseHtml(t.detail, 140)}</div></div>`).join('') + '</div>';
 
     const codes = (data.codeExamples || []).map((c, i) => `<article class="deep-code">
       <div class="deep-code-head"><span class="deep-code-no">示例 ${String(i + 1).padStart(2, '0')}</span><span class="badge badge-accent">${esc(c.framework)}</span><strong>${esc(c.title)}</strong></div>
@@ -633,7 +667,8 @@
     const pitfalls = '<ol class="deep-pitfalls">' + (data.pitfalls || []).map(p => `<li>${esc(p)}</li>`).join('') + '</ol>';
 
     const project = data.project ? `<div class="deep-project">
-      <p class="deep-project-brief">${esc(data.project.brief)}</p>
+      <h4 class="deep-project-title">${esc(data.project.title)}</h4>
+      ${proseHtml(data.project.brief, 140)}
       <div class="deep-project-grid">
         <div><h4>实施步骤</h4><ol class="project-steps">${(data.project.steps || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
         <div><h4>验收条件</h4><ul class="project-accept">${(data.project.acceptance || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>

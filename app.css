@@ -404,7 +404,8 @@ progress::-moz-progress-bar {
 .deep-chapter-no { font-size: var(--fs-lg); font-weight: 600; color: var(--accent); line-height: 1; font-variant-numeric: tabular-nums; }
 .deep-chapter-en { font-size: var(--fs-xs); color: var(--muted); line-height: 1.5; word-break: break-word; }
 .deep-chapter-main h4 { font-size: var(--fs-md); font-weight: 600; margin: 0 0 var(--sp-3); }
-.deep-chapter-main p { font-size: var(--fs-sm); line-height: 1.85; margin: 0; max-width: 36em; }
+.deep-chapter-main p, .deep-argument-body p, .deep-case p, .deep-trade-body p, .deep-project p { font-size: var(--fs-md); line-height: 1.95; margin: 0 0 var(--sp-3); max-width: 34em; color: var(--text); text-wrap: pretty; overflow-wrap: break-word; }
+.deep-chapter-main p:last-child, .deep-argument-body p:last-child, .deep-case p:last-child, .deep-trade-body p:last-child, .deep-project p:last-child { margin-bottom: 0; }
 .deep-argument { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-4); margin-bottom: var(--sp-3); background: var(--bg); border-radius: var(--radius-sm); }
 .deep-argument-no { font-size: var(--fs-xs); color: var(--accent); font-weight: 600; padding-top: 4px; }
 .deep-argument p { font-size: var(--fs-sm); line-height: 1.85; margin: 0; max-width: 38em; }
@@ -432,13 +433,13 @@ progress::-moz-progress-bar {
 .deep-q-feedback { font-size: var(--fs-sm); line-height: 1.7; padding: var(--sp-3); border-radius: var(--radius-sm); margin-top: var(--sp-3); }
 .deep-q-feedback.good { background: var(--success-soft); color: #14532d; }
 .deep-q-feedback.bad { background: var(--danger-soft); color: #7f1d1d; }
-.deep-project-brief { font-size: var(--fs-sm); line-height: 1.8; margin: 0 0 var(--sp-4); max-width: 38em; }
 .deep-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
 .deep-project-grid h4 { font-size: var(--fs-sm); margin: 0 0 var(--sp-3); }
+.deep-project-title { font-size: var(--fs-md); margin: 0 0 var(--sp-3); }
 .project-steps, .project-accept { margin: 0; padding-left: 20px; font-size: var(--fs-sm); line-height: 1.8; color: var(--muted); }
 .project-accept { list-style: none; padding-left: 0; }
 .project-accept li::before { content: "✓ "; color: var(--success); }
-html[data-reading="narrow"] .deep-chapter-main p, html[data-reading="narrow"] .deep-argument p { line-height: 1.95; letter-spacing: .01em; }
+html[data-reading="narrow"] .deep-chapter-main p, html[data-reading="narrow"] .deep-argument-body p { line-height: 2.05; letter-spacing: .01em; }
 
 /* 阅读宽度拖动 */
 #main { position: relative; }
